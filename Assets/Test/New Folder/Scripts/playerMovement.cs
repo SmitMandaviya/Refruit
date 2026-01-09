@@ -1,0 +1,108 @@
+using System.Collections.Generic;
+using UnityEngine;
+
+public class playerMovement : MonoBehaviour
+{
+    public float movementSpeed = 5f;
+    public float mouseSensitivity = 100f;
+
+    float xRotation = 0f;
+
+    [SerializeField] private GameObject[] detactableObject;
+
+    void Start()
+    {
+        Cursor.lockState = CursorLockMode.Locked;
+        //Cursor.visible = false;
+    }
+
+    void Update()
+    {
+        // Movement
+        if (Input.GetKey(KeyCode.W))
+            transform.position += transform.forward * movementSpeed * Time.deltaTime;
+
+        if (Input.GetKey(KeyCode.S))
+            transform.position -= transform.forward * movementSpeed * Time.deltaTime;
+
+        if (Input.GetKey(KeyCode.A))
+            transform.position -= transform.right * movementSpeed * Time.deltaTime;
+
+        if (Input.GetKey(KeyCode.D))
+            transform.position += transform.right * movementSpeed * Time.deltaTime;
+
+        // Mouse look
+        float mouseX = Input.GetAxis("Mouse X") * mouseSensitivity * Time.deltaTime;
+        float mouseY = Input.GetAxis("Mouse Y") * mouseSensitivity * Time.deltaTime;
+
+        xRotation -= mouseY;
+        xRotation = Mathf.Clamp(xRotation, -90f, 90f);
+
+        transform.localRotation = Quaternion.Euler(xRotation, 0f, 0f);
+        transform.parent.Rotate(Vector3.up * mouseX);
+
+        if (GamePlayManager.instance.isCameraOn)
+        {
+            //CheckWithFrustum();
+            CheckWithRayCast();
+        }
+    }
+
+    void CheckWithFrustum()
+    {
+        Camera cam = Camera.main;
+        Plane[] planes = GeometryUtility.CalculateFrustumPlanes(cam);
+
+        List<Collider> collider = new List<Collider>();
+
+        foreach (GameObject obj in detactableObject)
+        {
+            Collider cld = obj.GetComponent<Collider>();
+
+            collider.Add(cld);
+        }
+
+        foreach (Collider col in collider)
+        {
+            if (GeometryUtility.TestPlanesAABB(planes, col.bounds))
+            {
+                Debug.Log("Camera sees: " + col.name);
+            }
+        }
+    }
+
+    void CheckWithRayCast()
+    {
+        Ray ray = new Ray(transform.position, transform.forward);
+        RaycastHit hit;
+
+        float maxDistance = 100f;
+
+        List<Collider> collider = new List<Collider>();
+
+        foreach (GameObject obj in detactableObject)
+        {
+            Collider cld = obj.GetComponent<Collider>();
+
+            collider.Add(cld);
+        }
+
+
+        if (Physics.Raycast(ray, out hit, maxDistance))
+        {
+            if (collider.Contains(hit.collider))
+            {
+                Debug.DrawRay(ray.origin, ray.direction * hit.distance, Color.green);
+                Debug.Log("Hit: " + hit.collider.name);
+            }
+            else
+            {
+                Debug.DrawRay(ray.origin, ray.direction * maxDistance, Color.red);
+            }
+        }
+        else
+        {
+            Debug.DrawRay(ray.origin, ray.direction * maxDistance, Color.red);
+        }
+    }
+}

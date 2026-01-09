@@ -10,6 +10,7 @@ public class Photo : MonoBehaviour
     private Texture2D photo;
     [SerializeField] private int height;
     [SerializeField] private int width;
+    
 
     bool isActive = false;
     private void Start()
@@ -39,16 +40,21 @@ public class Photo : MonoBehaviour
             isActive = !isActive;
             photoParent.gameObject.SetActive(isActive);
         }
+
+       
     }
 
     private IEnumerator TakePhoto()
     {
+        GamePlayManager.instance.CameraLining.SetActive(false);
         yield return new WaitForEndOfFrame();
 
         Rect regionTORead = new Rect(0, 0, width, height);
 
         photo.ReadPixels(regionTORead, 0, 0, false);
         photo.Apply();
+
+        GamePlayManager.instance.CameraLining.SetActive(true);
         ShowPhoto();
     }
 

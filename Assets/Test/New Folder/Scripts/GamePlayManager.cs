@@ -8,6 +8,8 @@ public class GamePlayManager : MonoBehaviour
     [HideInInspector] public bool isCameraOn = false;
     [SerializeField] private Text txt_CameraCheck;
 
+    [SerializeField] public GameObject CameraLining;
+
     public static GamePlayManager instance;
     private void Awake()
     {
@@ -28,6 +30,10 @@ public class GamePlayManager : MonoBehaviour
             {
                 txt_CameraCheck.text = "Camera\nOff";
             }
+
+            CameraLining.SetActive(isCameraOn);   
         }
+
+       
     }
 }
