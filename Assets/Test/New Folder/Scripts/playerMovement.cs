@@ -47,7 +47,11 @@ public class playerMovement : MonoBehaviour
             CheckWithRayCast();
         }
     }
-
+    /*
+     *frustum method to scan what player/camera is seeing this one takes whole player/camera view into consideration to 
+     *check what object is in view rightnow... making this narrow down response by putting dectable objects on the list 
+     *and only checking those
+     */
     void CheckWithFrustum()
     {
         Camera cam = Camera.main;
@@ -71,6 +75,11 @@ public class playerMovement : MonoBehaviour
         }
     }
 
+
+    /*
+     * simple raycast coming out from where player is seeing if raycast hit the detactable object thats on the list then its 
+     * gives response what it is hitting if the detactable object isnt in the list then it wont trigger
+    */
     void CheckWithRayCast()
     {
         Ray ray = new Ray(transform.position, transform.forward);
@@ -93,7 +102,7 @@ public class playerMovement : MonoBehaviour
             if (collider.Contains(hit.collider))
             {
                 Debug.DrawRay(ray.origin, ray.direction * hit.distance, Color.green);
-                Debug.Log("Hit: " + hit.collider.name);
+                //Debug.Log("Hit: " + hit.collider.name);
             }
             else
             {

@@ -1,10 +1,9 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
 public class GamePlayManager : MonoBehaviour
 {
+    public GameObject Player;
     [HideInInspector] public bool isCameraOn = false;
     [SerializeField] private Text txt_CameraCheck;
 
@@ -18,22 +17,25 @@ public class GamePlayManager : MonoBehaviour
 
     private void Update()
     {
-        if (Input.GetKeyDown(KeyCode.F))
+        //opens camera if the picture is not on
+        if (Input.GetKeyDown(KeyCode.C))
         {
-            isCameraOn = !isCameraOn;
-            
-            if(isCameraOn)
+            if (!Photo.instance.isPictureOn)
             {
-                txt_CameraCheck .text= "Camera\nOn";
-            }
-            else
-            {
-                txt_CameraCheck.text = "Camera\nOff";
-            }
 
-            CameraLining.SetActive(isCameraOn);   
+                isCameraOn = !isCameraOn;
+
+                if (isCameraOn)
+                {
+                    txt_CameraCheck.text = "Camera\nOn";
+                }
+                else
+                {
+                    txt_CameraCheck.text = "Camera\nOff";
+                }
+
+                CameraLining.SetActive(isCameraOn);
+            }
         }
-
-       
     }
 }
