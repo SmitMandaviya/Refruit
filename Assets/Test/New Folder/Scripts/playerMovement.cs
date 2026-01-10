@@ -10,9 +10,14 @@ public class playerMovement : MonoBehaviour
 
     [SerializeField] private GameObject[] detactableObject;
 
+    private GameObject targetedObject;
+
+    private bool isCameraOnFruit = false;
+
     void Start()
     {
         Cursor.lockState = CursorLockMode.Locked;
+        GamePlayManager.instance.CameraPictureWasTaken += ResetPhotoBehavior;
         //Cursor.visible = false;
     }
 
@@ -102,16 +107,39 @@ public class playerMovement : MonoBehaviour
             if (collider.Contains(hit.collider))
             {
                 Debug.DrawRay(ray.origin, ray.direction * hit.distance, Color.green);
+                isCameraOnFruit = true;
+                targetedObject = hit.collider.gameObject;
                 //Debug.Log("Hit: " + hit.collider.name);
             }
             else
             {
                 Debug.DrawRay(ray.origin, ray.direction * maxDistance, Color.red);
+                isCameraOnFruit = false;
+                targetedObject = null;
             }
         }
         else
         {
             Debug.DrawRay(ray.origin, ray.direction * maxDistance, Color.red);
+            isCameraOnFruit = false;
+            targetedObject = null;
         }
+    }
+
+    // puts photo's behavior back to none if other than fruit image was taken
+    private void ResetPhotoBehavior()
+    {
+        if (!isCameraOnFruit)
+            Photo.instance.ResetPhotoBehavior();
+        else
+            SetPictureBehavior(targetedObject);
+    }
+
+    //set targeted fruit's behavior onto the photo
+    public void SetPictureBehavior(GameObject obj)
+    {
+        ObjectBehavior behavior = obj.GetComponent<ObjectBehavior>();
+
+        behavior.GivePictureBehavior();
     }
 }

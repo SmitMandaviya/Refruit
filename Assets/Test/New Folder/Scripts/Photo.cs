@@ -14,6 +14,8 @@ public class Photo : MonoBehaviour
     [SerializeField] private int width;
     [HideInInspector] public bool isPictureOn = false;
 
+     public FruitCondition fruitCondition;
+     public FruitsIdentity fruitIdentity;
 
     private void Awake()
     {
@@ -22,10 +24,10 @@ public class Photo : MonoBehaviour
 
     private void Start()
     {
-        //height = 800;
         height = Screen.height;
         width = Screen.width;
-        //width = 600;
+        //height = 1000;
+        //width = 1000;
         photo = new Texture2D(width, height, TextureFormat.RGB24, false);
 
         isPictureOn = false;
@@ -41,6 +43,7 @@ public class Photo : MonoBehaviour
             {
                 //Debug.Log("Width: " + width + ", Height: " + height);
                 StartCoroutine(TakePhoto());
+                GamePlayManager.instance.CameraPictureWasTaken?.Invoke();
             }
         }
 
@@ -64,19 +67,27 @@ public class Photo : MonoBehaviour
         //requries atleast one frame to process it
         yield return new WaitForEndOfFrame();
 
+        Texture2D newPhoto = new Texture2D(width, height, TextureFormat.RGB24, false);
+
         Rect regionTORead = new Rect(0, 0, width, height);
 
-        photo.ReadPixels(regionTORead, 0, 0, false);
-        photo.Apply();
+        newPhoto.ReadPixels(regionTORead, 0, 0, false);
+        newPhoto.Apply();
 
         GamePlayManager.instance.CameraLining.SetActive(true);
-        ShowPhoto();
+        ShowPhoto(newPhoto);
     }
 
     //put the captured texture/sprite into the empty image 
-    private void ShowPhoto()
+    private void ShowPhoto(Texture2D texture)
     {
-        Sprite photoSpite = Sprite.Create(photo, new Rect(0f, 0f, width, height), new Vector2(0.5f, 0.5f), 100f);
+        Sprite photoSpite = Sprite.Create(texture, new Rect(0f, 0f, width, height), new Vector2(0.5f, 0.5f), 100f);
         UIManager.instance.photoArea.sprite = photoSpite;
+    }
+
+    public void ResetPhotoBehavior()
+    {
+        fruitCondition = FruitCondition.none;
+        fruitIdentity = FruitsIdentity.none;
     }
 }

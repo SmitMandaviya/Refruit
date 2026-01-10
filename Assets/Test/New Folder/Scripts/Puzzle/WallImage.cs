@@ -1,21 +1,47 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Networking.Types;
 using UnityEngine.UI;
 
 public class WallImage : MonoBehaviour
 {
     [SerializeField] private Image wallImage;
+    private Sprite source;
+
+    [SerializeField] private FruitsIdentity identity;
 
     //if player is in submmited near area box then they can press button and submit the image 
     private void OnTriggerStay(Collider other)
     {
-        if(other.gameObject.tag == "Player")
+        if (other.gameObject.tag == "Player")
         {
             if (Input.GetKeyDown(KeyCode.F))
             {
-                Debug.Log("F was pressed");
-                TakePicutreFromPlayer();
+                Debug.Log("F was Pressed");
+
+                //Check if the current photo is good or bad 
+                if(Photo.instance.fruitCondition == FruitCondition.Good)
+                {
+                    if(Photo.instance.fruitIdentity == identity)
+                    {
+                        TakePicutreFromPlayer();
+                    }
+                    else
+                    {
+                        //Fruit was good but identity was wrong so do nothing 
+                        //Rejected (Some type of reaction) 
+                    }    
+                }
+                else // Food was bad so remove players hp 
+                {
+                    if (Photo.instance.fruitCondition == FruitCondition.none)
+                    {
+                        //Do nothing
+                    }
+                    else
+                    {
+                        RemoveHpOfPlayer(); // Deduct Hp
+                    }
+                }
             }
         }
     }
@@ -23,10 +49,22 @@ public class WallImage : MonoBehaviour
     //Setting picture on the wall
     private void TakePicutreFromPlayer()
     {
+        Debug.Log("Picture is Set");
 
-        Debug.Log("Picture is Set");
-        wallImage.sprite = UIManager.instance.photoArea.sprite;
+        Sprite source = UIManager.instance.photoArea.sprite;
+
+        wallImage.sprite = CreateSprite(source);
         UIManager.instance.photoArea.sprite = null;
-        Debug.Log("Picture is Set");
+        Photo.instance.ResetPhotoBehavior();
+    }
+
+    private Sprite CreateSprite(Sprite sp)
+    {
+        return Sprite.Create(sp.texture, sp.rect, new Vector2(0.5f, 0.5f), sp.pixelsPerUnit);
+    }
+
+    private void RemoveHpOfPlayer()
+    {
+        Debug.Log("Hp Deducted");
     }
 }

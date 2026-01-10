@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -10,6 +11,9 @@ public class GamePlayManager : MonoBehaviour
     [SerializeField] public GameObject CameraLining;
 
     public static GamePlayManager instance;
+
+    public Action CameraPictureWasTaken;
+
     private void Awake()
     {
         instance = this;
@@ -38,4 +42,22 @@ public class GamePlayManager : MonoBehaviour
             }
         }
     }
+}
+
+public enum FruitCondition
+{
+    none,
+    Good,
+    Bad
+}
+
+public enum FruitsIdentity
+{
+    none,
+    Apple,
+    Pineapple,
+    Watermelon,
+    Mango,
+    Orange,
+    Banana
 }
