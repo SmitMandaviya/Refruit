@@ -59,6 +59,7 @@ public class WallImage : MonoBehaviour
         wallImage.sprite = CreateSprite(source);
         UIManager.instance.photoArea.sprite = null;
         Photo.instance.ResetPhotoBehavior();
+        GamePlayManager.instance.pictureSubmittedCount++;
     }
 
     private Sprite CreateSprite(Sprite sp)

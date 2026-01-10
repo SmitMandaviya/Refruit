@@ -14,6 +14,8 @@ public class GamePlayManager : MonoBehaviour
 
     public Action CameraPictureWasTaken;
 
+    public int pictureSubmittedCount = 0;
+
     private void Awake()
     {
         instance = this;
@@ -40,6 +42,13 @@ public class GamePlayManager : MonoBehaviour
 
                 CameraLining.SetActive(isCameraOn);
             }
+        }
+
+
+        /// 3 is variable here and submitted picture count will be keep going up when its being submitted in wallimage script
+        if (pictureSubmittedCount == 3) 
+        {
+            // Open the gate 
         }
     }
 }
