@@ -63,10 +63,12 @@ public enum FruitCondition
 public enum FruitsIdentity
 {
     none,
-    Apple,
-    Pineapple,
-    Watermelon,
-    Mango,
+    Banana,
+    Coconut,
+    GreenApple,
+    RedApple,
     Orange,
-    Banana
+    Pear,
+    Tomato,
+    Watermelon
 }
