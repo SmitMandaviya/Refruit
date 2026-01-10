@@ -29,6 +29,7 @@ public class WallImage : MonoBehaviour
                     {
                         //Fruit was good but identity was wrong so do nothing 
                         //Rejected (Some type of reaction) 
+                        Debug.Log("Fruit was good but identity was wrong so do nothing");
                     }    
                 }
                 else // Food was bad so remove players hp 
@@ -36,9 +37,11 @@ public class WallImage : MonoBehaviour
                     if (Photo.instance.fruitCondition == FruitCondition.none)
                     {
                         //Do nothing
+                        Debug.Log("Fruit condition was none");
                     }
                     else
                     {
+                        Debug.Log("HP");
                         RemoveHpOfPlayer(); // Deduct Hp
                     }
                 }

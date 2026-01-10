@@ -24,6 +24,39 @@ public class playerMovement : MonoBehaviour
     void Update()
     {
         // Movement
+
+        if (!inspectorMode)
+        {
+            PlayerMove();
+        }
+        else
+        {
+            //Object Move Script
+            MoveObject();
+        }
+        //if (GamePlayManager.instance.isCameraOn)
+        //{
+            //CheckWithFrustum();
+            CheckWithRayCast();
+        //}
+
+        if (Input.GetKeyDown(KeyCode.Space))
+        {
+            inspectorMode = !inspectorMode;
+            //put condition if only object is selected do this 
+            if (inspectorMode)
+            {
+                GetTheApple();
+            }
+            else
+            {
+                //put the apple back ]
+            }
+        }
+    }
+
+    private void PlayerMove()
+    {
         if (Input.GetKey(KeyCode.W))
             transform.position += transform.forward * movementSpeed * Time.deltaTime;
 
@@ -45,13 +78,8 @@ public class playerMovement : MonoBehaviour
 
         transform.localRotation = Quaternion.Euler(xRotation, 0f, 0f);
         transform.parent.Rotate(Vector3.up * mouseX);
-
-        if (GamePlayManager.instance.isCameraOn)
-        {
-            //CheckWithFrustum();
-            CheckWithRayCast();
-        }
     }
+
     /*
      *frustum method to scan what player/camera is seeing this one takes whole player/camera view into consideration to 
      *check what object is in view rightnow... making this narrow down response by putting dectable objects on the list 
@@ -141,5 +169,53 @@ public class playerMovement : MonoBehaviour
         ObjectBehavior behavior = obj.GetComponent<ObjectBehavior>();
 
         behavior.GivePictureBehavior();
+    }
+
+
+    private GameObject inspectionObject => targetedObject;
+    private GameObject inspectionObjParent;
+    private Vector3 inspectionObjPosMainParent;
+    private Vector3 inspectionObjRotMainParent;
+
+    private bool inspectorMode = false;
+    private float rotationSpeed = 10f;
+
+    private void GetTheApple()
+    {
+        inspectionObjParent = inspectionObject.transform.parent.gameObject;
+        inspectionObjPosMainParent = inspectionObject.transform.localPosition;
+        inspectionObjRotMainParent = inspectionObject.transform.localEulerAngles;
+
+        Debug.Log("ApplePos: " + inspectionObjPosMainParent);
+        Debug.Log("AppleRot: " + inspectionObjRotMainParent);
+
+        inspectionObject.transform.SetParent(transform);
+
+        inspectionObject.transform.localPosition = new Vector3(0f, 0f, 2.5f);
+    }
+
+    private void MoveObject()
+    {
+        if (Input.GetMouseButton(0))
+        {
+            float mouseX = Input.GetAxis("Mouse X");
+            float mouseY = Input.GetAxis("Mouse Y");
+
+            inspectionObject.transform.Rotate(Vector3.up, -mouseX * rotationSpeed, Space.World);
+            inspectionObject.transform.Rotate(Vector3.right, mouseY * rotationSpeed, Space.World);
+        }
+
+        if (Input.GetKeyDown(KeyCode.X))
+        {
+            PutAppleBack();
+        }
+    }
+
+    private void PutAppleBack()
+    {
+        inspectionObject.transform.parent = inspectionObjParent.transform;
+        inspectionObject.transform.localPosition = inspectionObjPosMainParent;
+        inspectionObject.transform.eulerAngles = inspectionObjRotMainParent;
+        inspectorMode = false;
     }
 }
