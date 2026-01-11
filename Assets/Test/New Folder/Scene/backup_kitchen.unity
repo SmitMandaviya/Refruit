@@ -922,10 +922,10 @@ CharacterController:
   m_IsTrigger: 0
   m_Enabled: 1
   serializedVersion: 2
-  m_Height: 1.9999999
+  m_Height: 2
   m_Radius: 0.5
   m_SlopeLimit: 45
-  m_StepOffset: 0.3
+  m_StepOffset: 0.1
   m_SkinWidth: 0.08
   m_MinMoveDistance: 0.001
   m_Center: {x: 0, y: 0, z: 0}
@@ -1078,8 +1078,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 334420835}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.632, y: -0.415, z: 0.774}
-  m_LocalScale: {x: 0.2, y: 0.2, z: 0.2}
+  m_LocalPosition: {x: -0.632, y: -0.208, z: 0.774}
+  m_LocalScale: {x: 0.15, y: 0.15, z: 0.15}
   m_Children:
   - {fileID: 1558369257}
   m_Father: {fileID: 0}
@@ -2185,7 +2185,7 @@ Transform:
   - {fileID: 7697312036675138430}
   - {fileID: 3324853109149973959}
   m_Father: {fileID: 543450652868265447}
-  m_RootOrder: 6
+  m_RootOrder: 5
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &794713322
 PrefabInstance:
@@ -4862,9 +4862,9 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1558369256}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.61, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0.06099999, z: 0.588}
+  m_LocalScale: {x: 0.10000001, y: 0.10000001, z: 0.10000001}
   m_Children: []
   m_Father: {fileID: 334420843}
   m_RootOrder: 0
@@ -5016,7 +5016,7 @@ Transform:
   - {fileID: 7634159139652752313}
   - {fileID: 6501141328739228572}
   m_Father: {fileID: 543450652868265447}
-  m_RootOrder: 5
+  m_RootOrder: 4
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1700481518
 GameObject:
@@ -5385,7 +5385,7 @@ Transform:
   - {fileID: 6016773303356436424}
   - {fileID: 7126501173035645528}
   m_Father: {fileID: 543450652868265447}
-  m_RootOrder: 4
+  m_RootOrder: 3
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1748224623
 GameObject:
@@ -8345,10 +8345,10 @@ Transform:
   - {fileID: 1727225960}
   - {fileID: 2000846927}
   - {fileID: 7173986135333162213}
-  - {fileID: 2271740353805266715}
   - {fileID: 1733153933}
   - {fileID: 1625305022}
   - {fileID: 767251200}
+  - {fileID: 2271740353805266715}
   - {fileID: 1522300845}
   - {fileID: 1748224624}
   - {fileID: 1142376128}
