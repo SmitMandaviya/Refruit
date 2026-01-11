@@ -46,7 +46,7 @@ public class CameraHandeler : MonoBehaviour
         {
             if (inspectionObject == null) return;
 
-            inspectorMode = !inspectorMode;
+            inspectorMode = false;
             //put condition if only object is selected do this 
             if (inspectorMode)
             {
