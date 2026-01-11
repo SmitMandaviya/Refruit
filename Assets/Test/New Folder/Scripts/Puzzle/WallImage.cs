@@ -97,8 +97,8 @@ public class WallImage : MonoBehaviour
                 }
                 else
                 {
-                    Debug.Log("HP");
-                    RemoveHpOfPlayer(); // Deduct Hp
+                    //Debug.Log("HP");
+                    //RemoveHpOfPlayer(); // Deduct Hp
                 }
             }
         }
@@ -142,10 +142,12 @@ public class WallImage : MonoBehaviour
     private void RemoveHpOfPlayer()
     {
         Debug.Log("Hp Deducted");
+        //PlayerStats.instace.TakeDamage()
     }
 
     private void WrongFruitLessHpLoss()
     {
         Debug.Log("wrong fruit remove small amount of hp");
+        PlayerStats.instace.TakeDamage(25);
     }
 }

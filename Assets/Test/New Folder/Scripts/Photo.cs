@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.XR;
@@ -16,6 +17,8 @@ public class Photo : MonoBehaviour
 
      public FruitCondition fruitCondition;
      public FruitsIdentity fruitIdentity;
+
+    [SerializeField] private List<GameObject> listOfObjectTODisable = new List<GameObject>();
 
     private void Awake()
     {
@@ -63,7 +66,9 @@ public class Photo : MonoBehaviour
     //Takes the photo 
     private IEnumerator TakePhoto()
     {
-        GamePlayManager.instance.CameraLining.SetActive(false);
+        //GamePlayManager.instance.CameraLining.SetActive(false);
+
+        SetObject(false);
 
         //requries atleast one frame to process it
         yield return new WaitForEndOfFrame();
@@ -76,11 +81,12 @@ public class Photo : MonoBehaviour
         newPhoto.Apply();
 
         yield return new WaitForSeconds(0.5f);
-        GamePlayManager.instance.CameraLining.SetActive(true);
+        //GamePlayManager.instance.CameraLining.SetActive(true);
+        SetObject(true);
 
         //if the photo was of bad fruit dont put it in showphoto
-
-        ShowPhoto(newPhoto);
+        CheckPicture(newPhoto);
+        //ShowPhoto(newPhoto);
     }
 
     //put the captured texture/sprite into the empty image 
@@ -103,10 +109,24 @@ public class Photo : MonoBehaviour
         {
             ShowPhoto(newphoto);
         }
-        else
+        else if(fruitCondition == FruitCondition.Bad)
         {
             ResetPhotoBehavior();
+            PlayerStats.instace.TakeDamage(50);
             //Deduct Players hp
+        }
+        else
+        {
+            ShowPhoto(newphoto);
+            //nothing
+        }
+    }
+
+    private void SetObject(bool flag)
+    {
+        foreach(GameObject obj in listOfObjectTODisable)
+        {
+            obj.SetActive(flag);
         }
     }
 }

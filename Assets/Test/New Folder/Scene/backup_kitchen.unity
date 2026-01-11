@@ -332,7 +332,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &88886289
 Transform:
   m_ObjectHideFlags: 0
@@ -372,10 +372,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0f0fe0b5e157e6b4e8b4ae38654e6b96, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  groundPos: {x: 3.3, y: 15.8, z: 34.9}
-  topPos: {x: 0.8, y: 18.6, z: 34.9}
-  isOnGround: 0
-  offset: {x: 0, y: 0, z: 1}
 --- !u!1 &103910014 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 8f87f36ae0e78564082298b20d33fc8e, type: 3}
@@ -714,7 +710,7 @@ PrefabInstance:
     - target: {fileID: 1373552210239020714, guid: 92fea96aa2bc2e24a839c08631a6ef11, type: 3}
       propertyPath: playerStats
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 334420836}
     - target: {fileID: 1373552210239020714, guid: 92fea96aa2bc2e24a839c08631a6ef11, type: 3}
       propertyPath: settingPanel
       value: 
@@ -807,9 +803,17 @@ PrefabInstance:
       propertyPath: m_Name
       value: PlayerUI
       objectReference: {fileID: 0}
+    - target: {fileID: 1373552210239020719, guid: 92fea96aa2bc2e24a839c08631a6ef11, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 1373552210247730101, guid: 92fea96aa2bc2e24a839c08631a6ef11, type: 3}
       propertyPath: m_IsActive
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1373552210333565983, guid: 92fea96aa2bc2e24a839c08631a6ef11, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1373552210440868894, guid: 92fea96aa2bc2e24a839c08631a6ef11, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
@@ -2000,6 +2004,11 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 1568016432510859342, guid: b7b2a7fa49cb8d446979641e8d7a2bf7, type: 3}
+--- !u!1 &478460651 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1373552210333565983, guid: 92fea96aa2bc2e24a839c08631a6ef11, type: 3}
+  m_PrefabInstance: {fileID: 219141360}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &492727332
 GameObject:
   m_ObjectHideFlags: 0
@@ -3851,6 +3860,7 @@ MonoBehaviour:
   txt_CameraCheck: {fileID: 1845073711}
   CameraLining: {fileID: 1526474684}
   pictureSubmittedCount: 0
+  isTutorialOn: 0
 --- !u!1 &920349282
 GameObject:
   m_ObjectHideFlags: 0
@@ -4719,7 +4729,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1149174149
 Transform:
   m_ObjectHideFlags: 0
@@ -4759,10 +4769,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0f0fe0b5e157e6b4e8b4ae38654e6b96, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  groundPos: {x: 3.3, y: 15.8, z: 34.9}
-  topPos: {x: 0.8, y: 18.6, z: 34.9}
-  isOnGround: 1
-  offset: {x: 0, y: 0, z: 0}
 --- !u!1001 &1154672344
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -5683,7 +5689,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1439032720285447533, guid: 46bd5734bff74a240819b35369ae9edc, type: 3}
       propertyPath: condition
-      value: 1
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 2124541979079263804, guid: 46bd5734bff74a240819b35369ae9edc, type: 3}
       propertyPath: m_Name
@@ -6296,6 +6302,9 @@ MonoBehaviour:
   isPictureOn: 0
   fruitCondition: 0
   fruitIdentity: 0
+  listOfObjectTODisable:
+  - {fileID: 478460651}
+  - {fileID: 1526474684}
 --- !u!1 &1625305021
 GameObject:
   m_ObjectHideFlags: 0

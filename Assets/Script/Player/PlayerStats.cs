@@ -11,10 +11,11 @@ public class PlayerStats : MonoBehaviour
     public bool isDead;
     public PlayerUI playerUI;
 
-    
+    public static PlayerStats instace;
 
     void Awake()
     {
+        instace = this;
         isDead = false;
     }
     // Start is called before the first frame update
@@ -29,7 +30,7 @@ public class PlayerStats : MonoBehaviour
     {
         if(Input.GetKeyDown(KeyCode.G) && !isDead)
         {
-            TakeDamage();
+            TakeDamage(25);
         }
         if(isDead)
         {
@@ -45,11 +46,11 @@ public class PlayerStats : MonoBehaviour
         
     }
 
-    public void TakeDamage()
+    public void TakeDamage(int damage)
     {
         if(currentHealth > 0)
         {
-            currentHealth -= 25f;
+            currentHealth -= damage;
             Debug.Log("Player lost " + currentHealth + " health points !");
         }
         else return;

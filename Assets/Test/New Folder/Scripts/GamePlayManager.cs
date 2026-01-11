@@ -16,6 +16,8 @@ public class GamePlayManager : MonoBehaviour
 
     public int pictureSubmittedCount = 0;
 
+    [HideInInspector] public bool isTutorialOn = true;
+     
     private void Awake()
     {
         instance = this;
