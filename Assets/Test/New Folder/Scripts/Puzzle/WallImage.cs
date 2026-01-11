@@ -1,3 +1,5 @@
+using System.Diagnostics.Contracts;
+using TMPro;
 using UnityEngine;
 using UnityEngine.Networking.Types;
 using UnityEngine.UI;
@@ -9,43 +11,112 @@ public class WallImage : MonoBehaviour
 
     [SerializeField] private FruitsIdentity identity;
 
-    //if player is in submmited near area box then they can press button and submit the image 
-    private void OnTriggerStay(Collider other)
-    {
-        if (other.gameObject.tag == "Player")
-        {
-            if (Input.GetKeyDown(KeyCode.F))
-            {
-                Debug.Log("F was Pressed");
+    private bool isPlayerInside = false;
 
-                //Check if the current photo is good or bad 
-                if(Photo.instance.fruitCondition == FruitCondition.Good)
+    [SerializeField] private TMP_Text imageFruitText;
+
+
+    //if player is in submmited near area box then they can press button and submit the image 
+
+    #region old trigger method
+    //private void OnTriggerStay(Collider other)
+    //{
+    //    if (other.gameObject.tag == "Player")
+    //    {
+    //        if (Input.GetKeyDown(KeyCode.F))
+    //        {
+    //            Debug.Log("F was Pressed");
+
+    //            //Check if the current photo is good or bad 
+    //            if(Photo.instance.fruitCondition == FruitCondition.Good)
+    //            {
+    //                if(Photo.instance.fruitIdentity == identity)
+    //                {
+    //                    TakePicutreFromPlayer();
+    //                }
+    //                else
+    //                {
+    //                    //Fruit was good but identity was wrong so do nothing 
+    //                    //Rejected (Some type of reaction) 
+    //                    WrongFruitLessHpLoss();
+    //                }    
+    //            }
+    //            else // Food was bad so remove players hp 
+    //            {
+    //                if (Photo.instance.fruitCondition == FruitCondition.none)
+    //                {
+    //                    //Do nothing
+    //                    Debug.Log("Fruit condition was none");
+    //                }
+    //                else
+    //                {
+    //                    Debug.Log("HP");
+    //                    RemoveHpOfPlayer(); // Deduct Hp
+    //                }
+    //            }
+    //        }
+    //    }
+    //}
+
+    #endregion
+
+    private void Start()
+    {
+        imageFruitText.text = identity.ToString();
+    }
+
+    private void Update()
+    {
+        if (!isPlayerInside) return;
+
+
+        if (Input.GetKeyDown(KeyCode.F))
+        {
+            Debug.Log("F was Pressed");
+
+            //Check if the current photo is good or bad 
+            if (Photo.instance.fruitCondition == FruitCondition.Good)
+            {
+                if (Photo.instance.fruitIdentity == identity)
                 {
-                    if(Photo.instance.fruitIdentity == identity)
-                    {
-                        TakePicutreFromPlayer();
-                    }
-                    else
-                    {
-                        //Fruit was good but identity was wrong so do nothing 
-                        //Rejected (Some type of reaction) 
-                        WrongFruitLessHpLoss();
-                    }    
+                    TakePicutreFromPlayer();
                 }
-                else // Food was bad so remove players hp 
+                else
                 {
-                    if (Photo.instance.fruitCondition == FruitCondition.none)
-                    {
-                        //Do nothing
-                        Debug.Log("Fruit condition was none");
-                    }
-                    else
-                    {
-                        Debug.Log("HP");
-                        RemoveHpOfPlayer(); // Deduct Hp
-                    }
+                    //Fruit was good but identity was wrong so do nothing 
+                    //Rejected (Some type of reaction) 
+                    WrongFruitLessHpLoss();
                 }
             }
+            else // Food was bad so remove players hp 
+            {
+                if (Photo.instance.fruitCondition == FruitCondition.none)
+                {
+                    //Do nothing
+                    Debug.Log("Fruit condition was none");
+                }
+                else
+                {
+                    Debug.Log("HP");
+                    RemoveHpOfPlayer(); // Deduct Hp
+                }
+            }
+        }
+    }
+
+    private void OnTriggerEnter(Collider other)
+    {
+        if (other.CompareTag("Player"))
+        {
+            isPlayerInside = true;
+        }
+    }
+
+    private void OnTriggerExit(Collider other)
+    {
+        if (other.CompareTag("Player"))
+        {
+            isPlayerInside = false;
         }
     }
 
@@ -57,6 +128,7 @@ public class WallImage : MonoBehaviour
         Sprite source = UIManager.instance.photoArea.sprite;
 
         wallImage.sprite = CreateSprite(source);
+        wallImage.transform.GetChild(0).gameObject.SetActive(false);
         UIManager.instance.photoArea.sprite = null;
         Photo.instance.ResetPhotoBehavior();
         GamePlayManager.instance.pictureSubmittedCount++;

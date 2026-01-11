@@ -20,6 +20,9 @@ public class CameraHandeler : MonoBehaviour
 
     private Vector3 inspectionVector = new Vector3(0f, 0f, 2.5f);
 
+    private Vector3 tutorialStageOffset = new Vector3(0f, 0f, 5f);
+    private Vector3 MainLevelOffset = new Vector3(0f, 0f, 20f);
+
     // Start is called before the first frame update
 
     // Update is called once per frame

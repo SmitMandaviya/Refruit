@@ -7,6 +7,9 @@ public class LadderInteract : MonoBehaviour
     [SerializeField] private Vector3 groundPos;
     [SerializeField] private Vector3 topPos;
     [SerializeField] private bool isOnGround;
+    [SerializeField] private Vector3 offset;
+
+    private bool isPlayerInside = false;
 
     private void Start()
     {
@@ -17,24 +20,45 @@ public class LadderInteract : MonoBehaviour
     {
         if(other.gameObject.CompareTag("Player"))
         {
-            Debug.Log("Player is here");
-            if(Input.GetKeyDown(KeyCode.G))
-            {
-                Debug.Log("G is being Pressed");
-                TakeLadder(other.transform);
-            }
+            isPlayerInside = true; 
         }
     }
 
-    private void TakeLadder(Transform player)
+    private void OnTriggerExit(Collider other)
+    {
+        if (other.gameObject.CompareTag("Player"))
+        {
+            isPlayerInside = false;
+        }
+    }
+
+    private void Update()
+    {
+
+        if (!isPlayerInside) return;
+
+
+        if (Input.GetKeyDown(KeyCode.Z))
+        {
+            Debug.Log("G is being Pressed");
+            TakeLadder();
+        }
+    }
+
+    private void TakeLadder()
     {
         if(isOnGround)
         {
-            player.position = topPos;
+            //Debug.Log("Player position: "+ GamePlayManager.instance.Player.transform.position);
+            //Debug.Log("top position: " + topPos);
+            GamePlayManager.instance.Player.transform.position = topPos + offset;
+            //Debug.Log("Player position after pos change: " + GamePlayManager.instance.Player.transform.position);
         }
         else
         {
-            player.position = groundPos;
+            GamePlayManager.instance.Player.transform.position = groundPos;
         }
+
+        
     }
 }
