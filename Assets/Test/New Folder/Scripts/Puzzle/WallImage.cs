@@ -29,7 +29,7 @@ public class WallImage : MonoBehaviour
                     {
                         //Fruit was good but identity was wrong so do nothing 
                         //Rejected (Some type of reaction) 
-                        Debug.Log("Fruit was good but identity was wrong so do nothing");
+                        WrongFruitLessHpLoss();
                     }    
                 }
                 else // Food was bad so remove players hp 
@@ -70,5 +70,10 @@ public class WallImage : MonoBehaviour
     private void RemoveHpOfPlayer()
     {
         Debug.Log("Hp Deducted");
+    }
+
+    private void WrongFruitLessHpLoss()
+    {
+        Debug.Log("wrong fruit remove small amount of hp");
     }
 }

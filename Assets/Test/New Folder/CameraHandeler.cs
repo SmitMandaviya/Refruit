@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 
 public class CameraHandeler : MonoBehaviour
@@ -16,6 +17,8 @@ public class CameraHandeler : MonoBehaviour
 
     [HideInInspector] public bool inspectorMode = false;
     private float rotationSpeed = 10f;
+
+    private Vector3 inspectionVector = new Vector3(0f, 0f, 2.5f);
 
     // Start is called before the first frame update
 
@@ -81,21 +84,26 @@ public class CameraHandeler : MonoBehaviour
             {
                 Debug.DrawRay(ray.origin, ray.direction * hit.distance, Color.green);
                 isCameraOnFruit = true;
-                targetedObject = hit.collider.gameObject;
+                
+                if(!inspectorMode)
+                    targetedObject = hit.collider.gameObject;
                 //Debug.Log("Hit: " + hit.collider.name);
             }
             else
             {
                 Debug.DrawRay(ray.origin, ray.direction * maxDistance, Color.red);
                 isCameraOnFruit = false;
-                targetedObject = null;
+                if (!inspectorMode)
+                    targetedObject = null;
             }
         }
         else
         {
             Debug.DrawRay(ray.origin, ray.direction * maxDistance, Color.red);
             isCameraOnFruit = false;
-            targetedObject = null;
+
+            if (!inspectorMode)
+                targetedObject = null;
         }
     }
 
@@ -126,7 +134,10 @@ public class CameraHandeler : MonoBehaviour
 
         inspectionObject.transform.SetParent(transform);
 
-        inspectionObject.transform.localPosition = new Vector3(0f, 0f, 2.5f);
+        inspectionObject.transform.localPosition = inspectionVector;
+
+        //inspectionObject.transform.localPosition = SmoothLerp(transform.localPosition, inspectionVector, 1f);
+
     }
 
     private void MoveObject()
@@ -150,7 +161,15 @@ public class CameraHandeler : MonoBehaviour
     {
         inspectionObject.transform.parent = inspectionObjParent.transform;
         inspectionObject.transform.localPosition = inspectionObjPosMainParent;
+
+        //inspectionObject.transform.localPosition = SmoothLerp(transform.localPosition, inspectionObjPosMainParent, 5f);
+
         inspectionObject.transform.eulerAngles = inspectionObjRotMainParent;
         inspectorMode = false;
+    }
+
+    public static Vector3 SmoothLerp(Vector3 from, Vector3 to, float speed)
+    {
+        return Vector3.Lerp(from, to, Time.deltaTime * speed);
     }
 }

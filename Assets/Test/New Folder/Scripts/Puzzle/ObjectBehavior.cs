@@ -10,9 +10,14 @@ public class ObjectBehavior : MonoBehaviour
     //Give's photo behavior
     public void GivePictureBehavior()
     {
-        Photo.instance.fruitCondition = condition;
-        Photo.instance.fruitIdentity = fruit;
-
-        Debug.Log("Photo Behavior got assigned");
+        if(condition == FruitCondition.Good)
+        {
+            Photo.instance.fruitCondition = condition;
+            Photo.instance.fruitIdentity = fruit;
+        }
+        else
+        {
+            //Fire function where player hp is being deducted
+        }
     }
 }
