@@ -9,6 +9,6 @@ EditorBuildSettings:
     path: Assets/Scenes/MainMenu.unity
     guid: f422ba97df526e647bfe2f261d8e1214
   - enabled: 1
-    path: Assets/Scenes/FrostScene.unity
-    guid: 76618938c65b66546b3b298bddb9f3eb
+    path: Assets/Test/New Folder/Scene/backup_kitchen.unity
+    guid: 97ff05f31c70d004b97a640cb8372400
   m_configObjects: {}

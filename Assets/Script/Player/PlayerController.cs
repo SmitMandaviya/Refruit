@@ -41,6 +41,7 @@ public class PlayerController : MonoBehaviour
 
     [Header("Other variables")]
     //public PlayerUI playerUI;
+    public PlayerStats playerStats;
 
     private Vector3 originalCameraPos;
     private float timer = 0;
@@ -72,6 +73,11 @@ public class PlayerController : MonoBehaviour
 
     void Update()
     {
+        if(playerStats.isDead)
+        {
+            Cursor.lockState = CursorLockMode.None;
+            Cursor.visible = true;
+        }
         // ----# Gravity #----
         isGrounded = Physics.Raycast(transform.position, Vector3.down, rayDistance, groundLayer);
         if (isGrounded && playerVelocity.y < 0)

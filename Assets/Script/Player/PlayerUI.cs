@@ -48,6 +48,16 @@ public class PlayerUI : MonoBehaviour
             LoadingScreen.Instance.LoadAScene(SceneManager.GetActiveScene().name);
     }
 
+    public void ReumeGame()
+    {
+        playerBaseUI.SetActive(true);
+        pausePanel.SetActive(false);
+        Time.timeScale = 1f;
+        Cursor.lockState = CursorLockMode.Locked;
+        Cursor.visible = false;
+    }
+    
+
     
     void Update()
     {
@@ -73,6 +83,8 @@ public class PlayerUI : MonoBehaviour
                 playerBaseUI.SetActive(true);
                 pausePanel.SetActive(false);
                 Time.timeScale = 1f;
+                Cursor.lockState = CursorLockMode.Locked;
+                Cursor.visible = false;
             }
 
             if(!isPaused)
@@ -80,6 +92,8 @@ public class PlayerUI : MonoBehaviour
                 playerBaseUI.SetActive(false);
                 pausePanel.SetActive(true);
                 Time.timeScale = 0f;
+                Cursor.lockState = CursorLockMode.None;
+                Cursor.visible = true;
             }
         }
     }
