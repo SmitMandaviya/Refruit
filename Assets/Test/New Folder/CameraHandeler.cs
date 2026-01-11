@@ -18,8 +18,9 @@ public class CameraHandeler : MonoBehaviour
     [HideInInspector] public bool inspectorMode = false;
     private float rotationSpeed = 10f;
 
-    private Vector3 inspectionVector = new Vector3(0f, 0f, 2.5f);
+    private Vector3 inspectionVector = new Vector3(0f, 0f, 5f);
 
+    //private Vector3 inspectionVector = new Vector3(0f, 0f, 20f);
     // Start is called before the first frame update
 
     // Update is called once per frame
