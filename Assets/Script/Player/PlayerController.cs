@@ -43,6 +43,9 @@ public class PlayerController : MonoBehaviour
     //public PlayerUI playerUI;
     public PlayerStats playerStats;
 
+    [Header ("PlayerSFX")]
+    public AudioSource footAudioSource;
+
     private Vector3 originalCameraPos;
     private float timer = 0;
 
@@ -136,6 +139,10 @@ public class PlayerController : MonoBehaviour
         // Calcul de la direction relative au joueur
         Vector3 moveDir = transform.right * moveInput.x + transform.forward * moveInput.y;
         controller.Move(moveDir * speed * Time.fixedDeltaTime);
+        if(!footAudioSource.isPlaying & moveDir.magnitude > 0.1f)
+        {
+            footAudioSource.Play();
+        }
     }
 
     void Look()

@@ -9,6 +9,7 @@ public class GamePlayManager : MonoBehaviour
     [SerializeField] private Text txt_CameraCheck;
 
     [SerializeField] public GameObject CameraLining;
+    public PlayerUI playerUI;
 
     public static GamePlayManager instance;
 
@@ -43,6 +44,7 @@ public class GamePlayManager : MonoBehaviour
                 }
 
                 CameraLining.SetActive(isCameraOn);
+                playerUI.playerBaseUI.SetActive(!isCameraOn);
             }
         }
 

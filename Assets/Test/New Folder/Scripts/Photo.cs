@@ -9,6 +9,7 @@ public class Photo : MonoBehaviour
     public static Photo instance;
 
     [SerializeField] private GameObject photoParent;
+    public AudioSource cameraAudioSource;
 
     private Texture2D photo;
     [SerializeField] private int height;
@@ -45,7 +46,10 @@ public class Photo : MonoBehaviour
             if (GamePlayManager.instance.isCameraOn && !photoParent.gameObject.activeSelf)
             {
                 //Debug.Log("Width: " + width + ", Height: " + height);
-                
+                if(!cameraAudioSource.isPlaying)
+                {
+                    cameraAudioSource.Play();
+                }
                 StartCoroutine(TakePhoto());
                 GamePlayManager.instance.CameraPictureWasTaken?.Invoke();
             }
