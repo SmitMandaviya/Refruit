@@ -132,6 +132,7 @@ public class WallImage : MonoBehaviour
         UIManager.instance.photoArea.sprite = null;
         Photo.instance.ResetPhotoBehavior();
         GamePlayManager.instance.pictureSubmittedCount++;
+        GamePlayManager.instance.CheckPictureSubmission();
     }
 
     private Sprite CreateSprite(Sprite sp)

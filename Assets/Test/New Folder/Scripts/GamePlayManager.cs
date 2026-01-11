@@ -18,7 +18,7 @@ public class GamePlayManager : MonoBehaviour
     public int pictureSubmittedCount = 0;
 
     [HideInInspector] public bool isTutorialOn = true;
-     
+
     private void Awake()
     {
         instance = this;
@@ -50,11 +50,35 @@ public class GamePlayManager : MonoBehaviour
 
 
         /// 3 is variable here and submitted picture count will be keep going up when its being submitted in wallimage script
-        if (pictureSubmittedCount == 3) 
+        //if (pictureSubmittedCount == 3) 
+        //{
+        //    // Open the gate 
+        //}
+    }
+
+    private bool isTutorialStageComplete = false;
+    public void CheckPictureSubmission()
+    {
+
+        if (!isTutorialStageComplete)
         {
-            // Open the gate 
+            if (pictureSubmittedCount == 1)
+            {
+                isTutorialStageComplete = true;
+                AnimationManager.instance.SmallDoorOpen();
+
+                //Change offset to mainlevel
+            }
+        }
+        else
+        {
+            if (pictureSubmittedCount == 4)
+            {
+                AnimationManager.instance.BigDoorOpen();
+            }
         }
     }
+
 }
 
 public enum FruitCondition

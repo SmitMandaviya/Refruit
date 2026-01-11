@@ -163,11 +163,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 19103792}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c21c78784b1595f4185ea91a46c1fe30, type: 3}
+  m_Script: {fileID: 11500000, guid: e6dc169616b45af439111b059da2de59, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  bigDoorAnimation: {fileID: 1248421563}
-  smallDoorAnimation: {fileID: 1913661541}
+  smallDoorAnim: {fileID: 1913661542}
+  bigDoorAnim: {fileID: 1248421563}
 --- !u!1 &37338955
 GameObject:
   m_ObjectHideFlags: 0
@@ -2541,7 +2541,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   wallImage: {fileID: 215242131}
-  identity: 4
+  identity: 2
   imageFruitText: {fileID: 306508586}
 --- !u!4 &563226299 stripped
 Transform:
@@ -5711,22 +5711,27 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 7974089216812274717, guid: 2ff180a1cca4a3243aef8086c90c6fd6, type: 3}
---- !u!111 &1248421563
-Animation:
+--- !u!95 &1248421563
+Animator:
+  serializedVersion: 5
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1248421561}
   m_Enabled: 1
-  serializedVersion: 3
-  m_Animation: {fileID: 7400000, guid: 08e37d79d63722b4799a58e44106e38f, type: 2}
-  m_Animations:
-  - {fileID: 7400000, guid: 19c338a1f0168ec4f8d5a581280f03f0, type: 2}
-  m_WrapMode: 0
-  m_PlayAutomatically: 0
-  m_AnimatePhysics: 0
-  m_CullingType: 0
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 325f91a4f6da4f6469b481a15c22eed0, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &1324236366
 GameObject:
   m_ObjectHideFlags: 0
@@ -8595,22 +8600,41 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 2ff180a1cca4a3243aef8086c90c6fd6, type: 3}
   m_PrefabInstance: {fileID: 1913661538}
   m_PrefabAsset: {fileID: 0}
---- !u!111 &1913661541
-Animation:
+--- !u!64 &1913661541
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1913661540}
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_Enabled: 1
+  serializedVersion: 4
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 7974089216812274717, guid: 2ff180a1cca4a3243aef8086c90c6fd6, type: 3}
+--- !u!95 &1913661542
+Animator:
+  serializedVersion: 5
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1913661540}
   m_Enabled: 1
-  serializedVersion: 3
-  m_Animation: {fileID: 7400000, guid: 08e37d79d63722b4799a58e44106e38f, type: 2}
-  m_Animations:
-  - {fileID: 7400000, guid: 6ac85406eeea4c747a9ee491057bfad7, type: 2}
-  m_WrapMode: 0
-  m_PlayAutomatically: 0
-  m_AnimatePhysics: 0
-  m_CullingType: 0
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 9f6bb565d3b646d4fa09c530534f5df3, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &1925274810
 GameObject:
   m_ObjectHideFlags: 0
@@ -24103,15 +24127,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4428928728576847068, guid: b62ebf9ffaabaea4ea0481cfd90bfe1d, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 7.897
+      value: 16.69
       objectReference: {fileID: 0}
     - target: {fileID: 4428928728576847068, guid: b62ebf9ffaabaea4ea0481cfd90bfe1d, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 17.37
+      value: 16.56
       objectReference: {fileID: 0}
     - target: {fileID: 4428928728576847068, guid: b62ebf9ffaabaea4ea0481cfd90bfe1d, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 36.76
+      value: 36.162
       objectReference: {fileID: 0}
     - target: {fileID: 4428928728576847068, guid: b62ebf9ffaabaea4ea0481cfd90bfe1d, type: 3}
       propertyPath: m_LocalRotation.w
