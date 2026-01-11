@@ -136,7 +136,7 @@ public class CameraHandeler : MonoBehaviour
 
         inspectionObject.transform.localPosition = inspectionVector;
 
-        //inspectionObject.transform.localPosition = SmoothLerp(transform.localPosition, inspectionVector, 1f);
+        //inspectionObject.transform.localPosition = Vector3.Lerp(transform.localPosition, inspectionVector, 50f);
 
     }
 

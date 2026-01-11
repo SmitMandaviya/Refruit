@@ -18,6 +18,8 @@ public class ObjectBehavior : MonoBehaviour
         else
         {
             //Fire function where player hp is being deducted
+
+            Debug.Log("Bad condition fruit deduct hp");
         }
     }
 }

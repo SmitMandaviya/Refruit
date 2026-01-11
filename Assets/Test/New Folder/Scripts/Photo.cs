@@ -42,6 +42,7 @@ public class Photo : MonoBehaviour
             if (GamePlayManager.instance.isCameraOn && !photoParent.gameObject.activeSelf)
             {
                 //Debug.Log("Width: " + width + ", Height: " + height);
+                
                 StartCoroutine(TakePhoto());
                 GamePlayManager.instance.CameraPictureWasTaken?.Invoke();
             }
@@ -74,7 +75,11 @@ public class Photo : MonoBehaviour
         newPhoto.ReadPixels(regionTORead, 0, 0, false);
         newPhoto.Apply();
 
+        yield return new WaitForSeconds(0.5f);
         GamePlayManager.instance.CameraLining.SetActive(true);
+
+        //if the photo was of bad fruit dont put it in showphoto
+
         ShowPhoto(newPhoto);
     }
 
@@ -89,5 +94,19 @@ public class Photo : MonoBehaviour
     {
         fruitCondition = FruitCondition.none;
         fruitIdentity = FruitsIdentity.none;
+    }
+
+    // if we dont want bad fruit picture to be in the photo we gonna use this function instead of in photo behavior
+    private void CheckPicture(Texture2D newphoto)
+    {
+        if(fruitCondition == FruitCondition.Good)
+        {
+            ShowPhoto(newphoto);
+        }
+        else
+        {
+            ResetPhotoBehavior();
+            //Deduct Players hp
+        }
     }
 }
