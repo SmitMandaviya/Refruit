@@ -46,29 +46,52 @@ public class GamePlayManager : MonoBehaviour
 
 
         /// 3 is variable here and submitted picture count will be keep going up when its being submitted in wallimage script
-        if (pictureSubmittedCount == 3) 
+        if (pictureSubmittedCount == 3)
         {
             // Open the gate 
         }
     }
-}
 
-public enum FruitCondition
-{
-    none,
-    Good,
-    Bad
-}
+    private bool isTutorialStageComplete = false;
 
-public enum FruitsIdentity
-{
-    none,
-    Banana,
-    Coconut,
-    GreenApple,
-    RedApple,
-    Orange,
-    Pear,
-    Tomato,
-    Watermelon
-}
+    public void CheckPictureSubmission()
+    {
+
+        if (!isTutorialStageComplete)
+        {
+            if (pictureSubmittedCount == 1)
+            {
+                isTutorialStageComplete = true;
+                AnimationManager.instance.SmallDoorOpen();
+
+                //Change offset to mainlevel
+            }
+        }
+        else
+        {
+            if (pictureSubmittedCount == 4)
+            {
+                AnimationManager.instance.BigDoorOpen();
+            }
+        }
+    }
+
+    public enum FruitCondition
+    {
+        none,
+        Good,
+        Bad
+    }
+
+    public enum FruitsIdentity
+    {
+        none,
+        Banana,
+        Coconut,
+        GreenApple,
+        RedApple,
+        Orange,
+        Pear,
+        Tomato,
+        Watermelon
+    }
