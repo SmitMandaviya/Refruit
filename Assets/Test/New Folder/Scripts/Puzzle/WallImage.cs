@@ -1,0 +1,79 @@
+using UnityEngine;
+using UnityEngine.Networking.Types;
+using UnityEngine.UI;
+
+public class WallImage : MonoBehaviour
+{
+    [SerializeField] private Image wallImage;
+    private Sprite source;
+
+    [SerializeField] private FruitsIdentity identity;
+
+    //if player is in submmited near area box then they can press button and submit the image 
+    private void OnTriggerStay(Collider other)
+    {
+        if (other.gameObject.tag == "Player")
+        {
+            if (Input.GetKeyDown(KeyCode.F))
+            {
+                Debug.Log("F was Pressed");
+
+                //Check if the current photo is good or bad 
+                if(Photo.instance.fruitCondition == FruitCondition.Good)
+                {
+                    if(Photo.instance.fruitIdentity == identity)
+                    {
+                        TakePicutreFromPlayer();
+                    }
+                    else
+                    {
+                        //Fruit was good but identity was wrong so do nothing 
+                        //Rejected (Some type of reaction) 
+                        WrongFruitLessHpLoss();
+                    }    
+                }
+                else // Food was bad so remove players hp 
+                {
+                    if (Photo.instance.fruitCondition == FruitCondition.none)
+                    {
+                        //Do nothing
+                        Debug.Log("Fruit condition was none");
+                    }
+                    else
+                    {
+                        Debug.Log("HP");
+                        RemoveHpOfPlayer(); // Deduct Hp
+                    }
+                }
+            }
+        }
+    }
+
+    //Setting picture on the wall
+    private void TakePicutreFromPlayer()
+    {
+        Debug.Log("Picture is Set");
+
+        Sprite source = UIManager.instance.photoArea.sprite;
+
+        wallImage.sprite = CreateSprite(source);
+        UIManager.instance.photoArea.sprite = null;
+        Photo.instance.ResetPhotoBehavior();
+        GamePlayManager.instance.pictureSubmittedCount++;
+    }
+
+    private Sprite CreateSprite(Sprite sp)
+    {
+        return Sprite.Create(sp.texture, sp.rect, new Vector2(0.5f, 0.5f), sp.pixelsPerUnit);
+    }
+
+    private void RemoveHpOfPlayer()
+    {
+        Debug.Log("Hp Deducted");
+    }
+
+    private void WrongFruitLessHpLoss()
+    {
+        Debug.Log("wrong fruit remove small amount of hp");
+    }
+}
