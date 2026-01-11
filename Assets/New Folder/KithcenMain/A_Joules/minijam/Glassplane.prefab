@@ -11,7 +11,6 @@ GameObject:
   - component: {fileID: 7442447864044467270}
   - component: {fileID: 5829691412189494243}
   - component: {fileID: 8575924864612028201}
-  - component: {fileID: 5813849677292769435}
   m_Layer: 0
   m_Name: Glassplane
   m_TagString: Untagged
@@ -82,17 +81,3 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!64 &5813849677292769435
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7783119874721345276}
-  m_Material: {fileID: 0}
-  m_IsTrigger: 0
-  m_Enabled: 1
-  serializedVersion: 4
-  m_Convex: 1
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 3609061615364343615, guid: f8446720b71d5f24dae3640007591281, type: 3}
