@@ -1,7 +1,5 @@
 using System.Collections;
 using UnityEngine;
-using UnityEngine.UI;
-using UnityEngine.XR;
 
 public class Photo : MonoBehaviour
 {
@@ -14,8 +12,8 @@ public class Photo : MonoBehaviour
     [SerializeField] private int width;
     [HideInInspector] public bool isPictureOn = false;
 
-     public FruitCondition fruitCondition;
-     public FruitsIdentity fruitIdentity;
+    public FruitCondition fruitCondition;
+    public FruitsIdentity fruitIdentity;
 
     private void Awake()
     {
@@ -37,27 +35,42 @@ public class Photo : MonoBehaviour
     {
 
         //Left click to take the picture 
-        if (Input.GetMouseButtonDown(0))
+
+        if (GamePlayManager.instance.gameMode == GameMode.Camera)
         {
-            if (GamePlayManager.instance.isCameraOn && !photoParent.gameObject.activeSelf)
+            if (Input.GetMouseButtonDown(0))
             {
+                //if (GamePlayManager.instance.isCameraOn && !photoParent.gameObject.activeSelf)
+                //{
                 //Debug.Log("Width: " + width + ", Height: " + height);
-                
+
                 StartCoroutine(TakePhoto());
                 GamePlayManager.instance.CameraPictureWasTaken?.Invoke();
+                //}
             }
         }
 
         //E to open the picture if camera isnt on
-        if (Input.GetKeyDown(KeyCode.E))
+        if (GamePlayManager.instance.gameMode == GameMode.Move || GamePlayManager.instance.gameMode == GameMode.Picture)
         {
-            if (GamePlayManager.instance.isCameraOn) return;
+            if (Input.GetKeyDown(KeyCode.E))
+            {
+                if (GamePlayManager.instance.isCameraOn) return;
 
-            isPictureOn = !isPictureOn;
-            photoParent.gameObject.SetActive(isPictureOn);
+                isPictureOn = !isPictureOn;
+                photoParent.gameObject.SetActive(isPictureOn);
+                if (isPictureOn)
+                {
+                    GamePlayManager.instance.gameMode = GameMode.Picture;
+                }
+                else
+                {
+                    GamePlayManager.instance.gameMode = GameMode.Move;
+                }
+            }
         }
 
-       
+
     }
 
     //Takes the photo 
@@ -99,7 +112,7 @@ public class Photo : MonoBehaviour
     // if we dont want bad fruit picture to be in the photo we gonna use this function instead of in photo behavior
     private void CheckPicture(Texture2D newphoto)
     {
-        if(fruitCondition == FruitCondition.Good)
+        if (fruitCondition == FruitCondition.Good)
         {
             ShowPhoto(newphoto);
         }

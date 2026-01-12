@@ -1,6 +1,5 @@
 using TMPro;
 using UnityEngine;
-using UnityEngine.Networking.Types;
 using UnityEngine.UI;
 
 public class WallImage : MonoBehaviour
@@ -14,86 +13,46 @@ public class WallImage : MonoBehaviour
 
     [SerializeField] private TMP_Text imageFruitText;
 
-    //if player is in submmited near area box then they can press button and submit the image 
-    //private void OnTriggerStay(Collider other)
-    //{
-    //    if (other.gameObject.tag == "Player")
-    //    {
-    //        //Debug.Log("Player is being detected");
-    //        if (Input.GetKeyDown(KeyCode.F))
-    //        {
-    //            Debug.Log("F was Pressed");
-
-    //            //Check if the current photo is good or bad 
-    //            if(Photo.instance.fruitCondition == FruitCondition.Good)
-    //            {
-    //                if(Photo.instance.fruitIdentity == identity)
-    //                {
-    //                    TakePicutreFromPlayer();
-    //                }
-    //                else
-    //                {
-    //                    //Fruit was good but identity was wrong so do nothing 
-    //                    //Rejected (Some type of reaction) 
-    //                    WrongFruitLessHpLoss();
-    //                }    
-    //            }
-    //            else // Food was bad so remove players hp 
-    //            {
-    //                if (Photo.instance.fruitCondition == FruitCondition.none)
-    //                {
-    //                    //Do nothing
-    //                    Debug.Log("Fruit condition was none");
-    //                }
-    //                else
-    //                {
-    //                    Debug.Log("HP");
-    //                    RemoveHpOfPlayer(); // Deduct Hp
-    //                }
-    //            }
-    //        }
-    //    }
-    //}
 
     private void Start()
     {
-        imageFruitText.text = identity.ToString();
+        //imageFruitText.text = identity.ToString();
     }
 
     private void Update()
     {
         if (!isPlayerInside) return;
 
-
-        if (Input.GetKeyDown(KeyCode.F))
+        //Submission
+        if (GamePlayManager.instance.gameMode == GameMode.Move || GamePlayManager.instance.gameMode == GameMode.Picture)
         {
-            Debug.Log("F was Pressed");
-
-            //Check if the current photo is good or bad 
-            if (Photo.instance.fruitCondition == FruitCondition.Good)
+            if (Input.GetKeyDown(KeyCode.F))
             {
-                if (Photo.instance.fruitIdentity == identity)
+                if (Photo.instance.fruitCondition == FruitCondition.Good)
                 {
-                    TakePicutreFromPlayer();
+                    if (Photo.instance.fruitIdentity == identity)
+                    {
+                        TakePicutreFromPlayer();
+                    }
+                    else
+                    {
+                        //Fruit was good but identity was wrong so do nothing 
+                        //Rejected (Some type of reaction) 
+                        WrongFruitLessHpLoss();
+                    }
                 }
-                else
+                else // Food was bad so remove players hp 
                 {
-                    //Fruit was good but identity was wrong so do nothing 
-                    //Rejected (Some type of reaction) 
-                    WrongFruitLessHpLoss();
-                }
-            }
-            else // Food was bad so remove players hp 
-            {
-                if (Photo.instance.fruitCondition == FruitCondition.none)
-                {
-                    //Do nothing
-                    Debug.Log("Fruit condition was none");
-                }
-                else
-                {
-                    Debug.Log("HP");
-                    RemoveHpOfPlayer(); // Deduct Hp
+                    if (Photo.instance.fruitCondition == FruitCondition.none)
+                    {
+                        //Do nothing
+                        Debug.Log("Fruit condition was none");
+                    }
+                    else
+                    {
+                        Debug.Log("HP");
+                        RemoveHpOfPlayer(); // Deduct Hp
+                    }
                 }
             }
         }

@@ -1,6 +1,4 @@
-using System.Collections;
 using System.Collections.Generic;
-using TMPro;
 using UnityEngine;
 
 public class CameraHandeler : MonoBehaviour
@@ -10,6 +8,7 @@ public class CameraHandeler : MonoBehaviour
     private GameObject targetedObject;
     private bool isCameraOnFruit = false;
 
+    
     private GameObject inspectionObject => targetedObject;
     private GameObject inspectionObjParent;
     private Vector3 inspectionObjPosMainParent;
@@ -40,22 +39,27 @@ public class CameraHandeler : MonoBehaviour
     {
         CheckWithRayCast();
 
-        if (Input.GetKeyDown(KeyCode.Space))
+        if (GamePlayManager.instance.gameMode == GameMode.Move || GamePlayManager.instance.gameMode == GameMode.Inspector)
         {
-            if (inspectionObject == null) return;
+            if (Input.GetKeyDown(KeyCode.Space))
+            {
+                if (inspectionObject == null) return;
 
-            inspectorMode = !inspectorMode;
-            //put condition if only object is selected do this 
-            if (inspectorMode)
-            {
-                GetTheObjectTObeInspected();
-            }
-            else
-            {
-                //put the apple back
+                inspectorMode = !inspectorMode;
+                //put condition if only object is selected do this 
+                if (inspectorMode)
+                {
+                    GamePlayManager.instance.gameMode = GameMode.Inspector;
+                    GetTheObjectTObeInspected();
+                }
+                else
+                {
+                    GamePlayManager.instance.gameMode = GameMode.Move;
+                    //put the apple back
+                    PutInspectObjectBack();
+                }
             }
         }
-
         if (inspectorMode)
         {
             MoveObject();
@@ -85,8 +89,8 @@ public class CameraHandeler : MonoBehaviour
             {
                 Debug.DrawRay(ray.origin, ray.direction * hit.distance, Color.green);
                 isCameraOnFruit = true;
-                
-                if(!inspectorMode)
+
+                if (!inspectorMode)
                     targetedObject = hit.collider.gameObject;
                 //Debug.Log("Hit: " + hit.collider.name);
             }
@@ -130,8 +134,8 @@ public class CameraHandeler : MonoBehaviour
         inspectionObjPosMainParent = inspectionObject.transform.localPosition;
         inspectionObjRotMainParent = inspectionObject.transform.localEulerAngles;
 
-        Debug.Log("ApplePos: " + inspectionObjPosMainParent);
-        Debug.Log("AppleRot: " + inspectionObjRotMainParent);
+        //Debug.Log("ApplePos: " + inspectionObjPosMainParent);
+        //Debug.Log("AppleRot: " + inspectionObjRotMainParent);
 
         inspectionObject.transform.SetParent(transform);
 
@@ -152,10 +156,10 @@ public class CameraHandeler : MonoBehaviour
             inspectionObject.transform.Rotate(Vector3.right, mouseY * rotationSpeed, Space.World);
         }
 
-        if (Input.GetKeyDown(KeyCode.X))
-        {
-            PutInspectObjectBack();
-        }
+        //if (Input.GetKeyDown(KeyCode.X))
+        //{
+        //    PutInspectObjectBack();
+        //}
     }
 
     private void PutInspectObjectBack()
@@ -166,7 +170,7 @@ public class CameraHandeler : MonoBehaviour
         //inspectionObject.transform.localPosition = SmoothLerp(transform.localPosition, inspectionObjPosMainParent, 5f);
 
         inspectionObject.transform.eulerAngles = inspectionObjRotMainParent;
-        inspectorMode = false;
+        //inspectorMode = false;
     }
 
     public static Vector3 SmoothLerp(Vector3 from, Vector3 to, float speed)

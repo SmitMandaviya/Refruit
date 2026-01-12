@@ -16,35 +16,51 @@ public class GamePlayManager : MonoBehaviour
 
     public int pictureSubmittedCount = 0;
 
+    public GameMode gameMode;
+
+    //private Dictionary<InputActionType, KeyCode> keyBindings;
+
     private void Awake()
     {
         instance = this;
+        gameMode = GameMode.Move;
+
+        //keyBindings = new Dictionary<InputActionType, KeyCode>
+        //{
+        //    { InputActionType.Inspector, KeyCode.Space},
+        //    { InputActionType.InspectorInspection, KeyCode.Mouse0},
+        //    { InputActionType.Camera, KeyCode.C },
+        //    { InputActionType.Submit, KeyCode.F},
+        //    { InputActionType.PictureMode, KeyCode.E},
+        //};
     }
 
     private void Update()
     {
         //opens camera if the picture is not on
-        if (Input.GetKeyDown(KeyCode.C))
+        if (gameMode == GameMode.Move || gameMode == GameMode.Camera)
         {
-            if (!Photo.instance.isPictureOn)
+            if (Input.GetKeyDown(KeyCode.C))
             {
-
+                //if (!Photo.instance.isPictureOn)
+                //{
                 isCameraOn = !isCameraOn;
 
                 if (isCameraOn)
                 {
                     txt_CameraCheck.text = "Camera\nOn";
+                    gameMode = GameMode.Camera;
                 }
                 else
                 {
                     txt_CameraCheck.text = "Camera\nOff";
+                    gameMode = GameMode.Move;
                 }
 
                 CameraLining.SetActive(isCameraOn);
+                //}
             }
         }
-
-
         /// 3 is variable here and submitted picture count will be keep going up when its being submitted in wallimage script
         if (pictureSubmittedCount == 3)
         {
@@ -76,22 +92,43 @@ public class GamePlayManager : MonoBehaviour
         }
     }
 
-    public enum FruitCondition
-    {
-        none,
-        Good,
-        Bad
-    }
 
-    public enum FruitsIdentity
-    {
-        none,
-        Banana,
-        Coconut,
-        GreenApple,
-        RedApple,
-        Orange,
-        Pear,
-        Tomato,
-        Watermelon
-    }
+}
+public enum FruitCondition
+{
+    none,
+    Good,
+    Bad
+}
+
+public enum FruitsIdentity
+{
+    none,
+    Banana,
+    Coconut,
+    GreenApple,
+    RedApple,
+    Orange,
+    Pear,
+    Tomato,
+    Watermelon
+}
+
+public enum GameMode
+{
+    none,
+    Move,
+    Inspector,
+    Picture,
+    Camera
+}
+
+//public enum InputActionType
+//{
+//    none,
+//    PictureMode,
+//    Submit,
+//    Camera,
+//    Inspector,
+//    InspectorInspection
+//}
