@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 6209568463993573536}
   - component: {fileID: 2890450967516886423}
   - component: {fileID: 5850197527173283282}
+  - component: {fileID: 5958935797561393076}
   m_Layer: 0
   m_Name: Drawer4 8
   m_TagString: Untagged
@@ -81,6 +82,20 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!64 &5958935797561393076
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1239963863257059454}
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_Enabled: 1
+  serializedVersion: 4
+  m_Convex: 1
+  m_CookingOptions: 30
+  m_Mesh: {fileID: -8923209808227009807, guid: 09846bbb144ed6c488a1a5b4eea8d14f, type: 3}
 --- !u!1 &1717974405852996354
 GameObject:
   m_ObjectHideFlags: 0
@@ -92,6 +107,7 @@ GameObject:
   - component: {fileID: 2917271543636207022}
   - component: {fileID: 5478816571614757322}
   - component: {fileID: 2428766756336538162}
+  - component: {fileID: 7392413025205821379}
   m_Layer: 0
   m_Name: Drawer5 3
   m_TagString: Untagged
@@ -162,6 +178,20 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!64 &7392413025205821379
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1717974405852996354}
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_Enabled: 1
+  serializedVersion: 4
+  m_Convex: 1
+  m_CookingOptions: 30
+  m_Mesh: {fileID: -7728846158925990452, guid: 09846bbb144ed6c488a1a5b4eea8d14f, type: 3}
 --- !u!1 &3471838686717628969
 GameObject:
   m_ObjectHideFlags: 0
@@ -238,6 +268,7 @@ GameObject:
   - component: {fileID: 8083329525728956771}
   - component: {fileID: 2020770207288722315}
   - component: {fileID: 2121704293630978978}
+  - component: {fileID: 3668749532549092639}
   m_Layer: 0
   m_Name: Drawer_Handle3 3
   m_TagString: Untagged
@@ -308,6 +339,20 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!64 &3668749532549092639
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7017619672408817856}
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_Enabled: 1
+  serializedVersion: 4
+  m_Convex: 1
+  m_CookingOptions: 30
+  m_Mesh: {fileID: -7587201049052645080, guid: 09846bbb144ed6c488a1a5b4eea8d14f, type: 3}
 --- !u!1 &7314129532398729212
 GameObject:
   m_ObjectHideFlags: 0
@@ -351,6 +396,7 @@ GameObject:
   - component: {fileID: 5400073129866382693}
   - component: {fileID: 3149871276932487716}
   - component: {fileID: 4054038362132737817}
+  - component: {fileID: 6608799767529033271}
   m_Layer: 0
   m_Name: Drawer_Handle2 8
   m_TagString: Untagged
@@ -421,6 +467,20 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!64 &6608799767529033271
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7636398011111392647}
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_Enabled: 1
+  serializedVersion: 4
+  m_Convex: 1
+  m_CookingOptions: 30
+  m_Mesh: {fileID: -8735042604592420650, guid: 09846bbb144ed6c488a1a5b4eea8d14f, type: 3}
 --- !u!1 &8972880313847970744
 GameObject:
   m_ObjectHideFlags: 0

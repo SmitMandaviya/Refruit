@@ -3129,6 +3129,7 @@ MonoBehaviour:
   txt_CameraCheck: {fileID: 1845073711}
   CameraLining: {fileID: 1526474684}
   pictureSubmittedCount: 0
+  gameMode: 0
 --- !u!1 &915120054 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 4998833841981617443, guid: d677a8984a3b6e844970e1bffc690e0b, type: 3}
@@ -5958,7 +5959,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1761646187
 Transform:
   m_ObjectHideFlags: 0
@@ -7543,7 +7544,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &2094645511
 Transform:
   m_ObjectHideFlags: 0
@@ -18967,7 +18968,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1049182794778013789, guid: b93be3ae7d6c6514a9f10bf3a4894871, type: 3}
       propertyPath: m_Enabled
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5252451696670891603, guid: b93be3ae7d6c6514a9f10bf3a4894871, type: 3}
       propertyPath: m_Name
@@ -18975,7 +18976,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5564437613841467794, guid: b93be3ae7d6c6514a9f10bf3a4894871, type: 3}
       propertyPath: m_Convex
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8795122769218596597, guid: b93be3ae7d6c6514a9f10bf3a4894871, type: 3}
       propertyPath: m_RootOrder
@@ -21769,6 +21770,10 @@ PrefabInstance:
       propertyPath: walkSpeed
       value: 5
       objectReference: {fileID: 0}
+    - target: {fileID: 4428928728576847058, guid: b62ebf9ffaabaea4ea0481cfd90bfe1d, type: 3}
+      propertyPath: gravityValue
+      value: -1
+      objectReference: {fileID: 0}
     - target: {fileID: 4428928728576847060, guid: b62ebf9ffaabaea4ea0481cfd90bfe1d, type: 3}
       propertyPath: m_Name
       value: Player
@@ -21791,7 +21796,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4428928728576847068, guid: b62ebf9ffaabaea4ea0481cfd90bfe1d, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 17.542368
+      value: 13.47
       objectReference: {fileID: 0}
     - target: {fileID: 4428928728576847068, guid: b62ebf9ffaabaea4ea0481cfd90bfe1d, type: 3}
       propertyPath: m_LocalPosition.y
@@ -21799,7 +21804,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4428928728576847068, guid: b62ebf9ffaabaea4ea0481cfd90bfe1d, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 34.59553
+      value: 36.563
       objectReference: {fileID: 0}
     - target: {fileID: 4428928728576847068, guid: b62ebf9ffaabaea4ea0481cfd90bfe1d, type: 3}
       propertyPath: m_LocalRotation.w
