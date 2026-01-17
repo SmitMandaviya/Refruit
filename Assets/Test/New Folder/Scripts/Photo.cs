@@ -1,19 +1,25 @@
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
+using UnityEngine.XR;
 
 public class Photo : MonoBehaviour
 {
     public static Photo instance;
 
     [SerializeField] private GameObject photoParent;
+    public AudioSource cameraAudioSource;
 
     private Texture2D photo;
     [SerializeField] private int height;
     [SerializeField] private int width;
     [HideInInspector] public bool isPictureOn = false;
 
-    public FruitCondition fruitCondition;
-    public FruitsIdentity fruitIdentity;
+     public FruitCondition fruitCondition;
+     public FruitsIdentity fruitIdentity;
+
+    [SerializeField] private List<GameObject> listOfObjectTODisable = new List<GameObject>();
 
     private void Awake()
     {
@@ -35,48 +41,38 @@ public class Photo : MonoBehaviour
     {
 
         //Left click to take the picture 
-
-        if (GamePlayManager.instance.gameMode == GameMode.Camera)
+        if (Input.GetMouseButtonDown(0))
         {
-            if (Input.GetMouseButtonDown(0))
+            if (GamePlayManager.instance.isCameraOn && !photoParent.gameObject.activeSelf)
             {
-                //if (GamePlayManager.instance.isCameraOn && !photoParent.gameObject.activeSelf)
-                //{
                 //Debug.Log("Width: " + width + ", Height: " + height);
-
+                if(!cameraAudioSource.isPlaying)
+                {
+                    cameraAudioSource.Play();
+                }
                 StartCoroutine(TakePhoto());
                 GamePlayManager.instance.CameraPictureWasTaken?.Invoke();
-                //}
             }
         }
 
         //E to open the picture if camera isnt on
-        if (GamePlayManager.instance.gameMode == GameMode.Move || GamePlayManager.instance.gameMode == GameMode.Picture)
+        if (Input.GetKeyDown(KeyCode.E))
         {
-            if (Input.GetKeyDown(KeyCode.E))
-            {
-                if (GamePlayManager.instance.isCameraOn) return;
+            if (GamePlayManager.instance.isCameraOn) return;
 
-                isPictureOn = !isPictureOn;
-                photoParent.gameObject.SetActive(isPictureOn);
-                if (isPictureOn)
-                {
-                    GamePlayManager.instance.gameMode = GameMode.Picture;
-                }
-                else
-                {
-                    GamePlayManager.instance.gameMode = GameMode.Move;
-                }
-            }
+            isPictureOn = !isPictureOn;
+            photoParent.gameObject.SetActive(isPictureOn);
         }
 
-
+       
     }
 
     //Takes the photo 
     private IEnumerator TakePhoto()
     {
-        GamePlayManager.instance.CameraLining.SetActive(false);
+        //GamePlayManager.instance.CameraLining.SetActive(false);
+
+        SetObject(false);
 
         //requries atleast one frame to process it
         yield return new WaitForEndOfFrame();
@@ -89,11 +85,12 @@ public class Photo : MonoBehaviour
         newPhoto.Apply();
 
         yield return new WaitForSeconds(0.5f);
-        GamePlayManager.instance.CameraLining.SetActive(true);
+        //GamePlayManager.instance.CameraLining.SetActive(true);
+        SetObject(true);
 
         //if the photo was of bad fruit dont put it in showphoto
-
-        ShowPhoto(newPhoto);
+        CheckPicture(newPhoto);
+        //ShowPhoto(newPhoto);
     }
 
     //put the captured texture/sprite into the empty image 
@@ -112,14 +109,28 @@ public class Photo : MonoBehaviour
     // if we dont want bad fruit picture to be in the photo we gonna use this function instead of in photo behavior
     private void CheckPicture(Texture2D newphoto)
     {
-        if (fruitCondition == FruitCondition.Good)
+        if(fruitCondition == FruitCondition.Good)
         {
             ShowPhoto(newphoto);
         }
-        else
+        else if(fruitCondition == FruitCondition.Bad)
         {
             ResetPhotoBehavior();
+            PlayerStats.instace.TakeDamage(50);
             //Deduct Players hp
+        }
+        else
+        {
+            ShowPhoto(newphoto);
+            //nothing
+        }
+    }
+
+    private void SetObject(bool flag)
+    {
+        foreach(GameObject obj in listOfObjectTODisable)
+        {
+            obj.SetActive(flag);
         }
     }
 }

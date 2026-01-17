@@ -9,6 +9,7 @@ public class GamePlayManager : MonoBehaviour
     [SerializeField] private Text txt_CameraCheck;
 
     [SerializeField] public GameObject CameraLining;
+    public PlayerUI playerUI;
 
     public static GamePlayManager instance;
 
@@ -16,60 +17,46 @@ public class GamePlayManager : MonoBehaviour
 
     public int pictureSubmittedCount = 0;
 
-    public GameMode gameMode;
-
-    //private Dictionary<InputActionType, KeyCode> keyBindings;
+    [HideInInspector] public bool isTutorialOn = true;
 
     private void Awake()
     {
         instance = this;
-        gameMode = GameMode.Move;
-
-        //keyBindings = new Dictionary<InputActionType, KeyCode>
-        //{
-        //    { InputActionType.Inspector, KeyCode.Space},
-        //    { InputActionType.InspectorInspection, KeyCode.Mouse0},
-        //    { InputActionType.Camera, KeyCode.C },
-        //    { InputActionType.Submit, KeyCode.F},
-        //    { InputActionType.PictureMode, KeyCode.E},
-        //};
     }
 
     private void Update()
     {
         //opens camera if the picture is not on
-        if (gameMode == GameMode.Move || gameMode == GameMode.Camera)
+        if (Input.GetKeyDown(KeyCode.C))
         {
-            if (Input.GetKeyDown(KeyCode.C))
+            if (!Photo.instance.isPictureOn)
             {
-                //if (!Photo.instance.isPictureOn)
-                //{
+
                 isCameraOn = !isCameraOn;
 
                 if (isCameraOn)
                 {
                     txt_CameraCheck.text = "Camera\nOn";
-                    gameMode = GameMode.Camera;
                 }
                 else
                 {
                     txt_CameraCheck.text = "Camera\nOff";
-                    gameMode = GameMode.Move;
                 }
 
                 CameraLining.SetActive(isCameraOn);
-                //}
+                playerUI.playerBaseUI.SetActive(!isCameraOn);
             }
         }
+
+
         /// 3 is variable here and submitted picture count will be keep going up when its being submitted in wallimage script
-        if (pictureSubmittedCount == 3)
-        {
-            // Open the gate 
-        }
+        //if (pictureSubmittedCount == 3) 
+        //{
+        //    // Open the gate 
+        //}
     }
 
     private bool isTutorialStageComplete = false;
-
     public void CheckPictureSubmission()
     {
 
@@ -92,8 +79,8 @@ public class GamePlayManager : MonoBehaviour
         }
     }
 
-
 }
+
 public enum FruitCondition
 {
     none,
@@ -113,22 +100,3 @@ public enum FruitsIdentity
     Tomato,
     Watermelon
 }
-
-public enum GameMode
-{
-    none,
-    Move,
-    Inspector,
-    Picture,
-    Camera
-}
-
-//public enum InputActionType
-//{
-//    none,
-//    PictureMode,
-//    Submit,
-//    Camera,
-//    Inspector,
-//    InspectorInspection
-//}

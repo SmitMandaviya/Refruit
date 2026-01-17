@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -24,10 +25,10 @@ public class PlayerController : MonoBehaviour
     [Header("Player Look Settings")]
     public Camera playerCamera;
     public float mouseSensitivity = 0.1f;
-    public float lookSmoothTime = 0.05f;
+    public float lookSmoothTime = 0.05f; 
     private float xRotation;
     private Vector2 lookInput;
-    private Vector2 currentLook;
+    private Vector2 currentLook; 
     private Vector2 smoothLookVelocity;
 
     [Header("HeadBobbing Settings (Vertical Only)")]
@@ -40,6 +41,10 @@ public class PlayerController : MonoBehaviour
 
     [Header("Other variables")]
     //public PlayerUI playerUI;
+    public PlayerStats playerStats;
+
+    [Header ("PlayerSFX")]
+    public AudioSource footAudioSource;
 
     private Vector3 originalCameraPos;
     private float timer = 0;
@@ -50,7 +55,7 @@ public class PlayerController : MonoBehaviour
         //playerStats = GetComponent<PlayerStats>();
 
         // Sécurité : si cameraTransform n'est pas assigné, on prend la caméra enfant
-        if (cameraTransform == null && playerCamera != null)
+        if (cameraTransform == null && playerCamera != null) 
             cameraTransform = playerCamera.transform;
 
         // On stocke la position locale de départ (Vector3 complet)
@@ -61,7 +66,7 @@ public class PlayerController : MonoBehaviour
         Cursor.visible = false;
 
         /////////////////////////////////////
-
+        
     }
 
     // ---# Input System Callbacks #---
@@ -71,36 +76,61 @@ public class PlayerController : MonoBehaviour
 
     void Update()
     {
+        if(playerStats.isDead)
+        {
+            Cursor.lockState = CursorLockMode.None;
+            Cursor.visible = true;
+        }
         // ----# Gravity #----
         isGrounded = Physics.Raycast(transform.position, Vector3.down, rayDistance, groundLayer);
         if (isGrounded && playerVelocity.y < 0)
         {
-            playerVelocity.y = -2f;
+            //playerVelocity.y = -2f;
+            playerVelocity.y = 0f;
         }
 
         playerVelocity.y += gravityValue * Time.deltaTime;
         controller.Move(playerVelocity * Time.deltaTime);
 
         // ----# Look & Bobbing #----
-        //if (!CameraHandeler.instance.inspectorMode)
-
-        if (GamePlayManager.instance.gameMode == GameMode.Move || GamePlayManager.instance.gameMode == GameMode.Camera)
+        if (!CameraHandeler.instance.inspectorMode)
             Look();
-
         HeadBobbing();
 
+        /////////////////////////////////////////////////////
+        
+        //CheckWithRayCast();
+
+        //if (Input.GetKeyDown(KeyCode.Space))
+        //{
+        //    if (inspectionObject == null) return;
+
+        //    inspectorMode = !inspectorMode;
+        //    //put condition if only object is selected do this 
+        //    if (inspectorMode)
+        //    {
+        //        GetTheObjectTObeInspected();
+        //    }
+        //    else
+        //    {
+        //        //put the apple back
+        //    }
+        //}
     }
 
     void FixedUpdate()
     {
         // ----# Movement #----
 
-        //if (!CameraHandeler.instance.inspectorMode)
-        //{
-        if (GamePlayManager.instance.gameMode == GameMode.Move)
+        if (!CameraHandeler.instance.inspectorMode)
+        {
             Move();
+        }
+        //else
+        //{
+        //    //Object Move Script
+        //    MoveObject();
         //}
-
     }
 
     void Move()
@@ -109,11 +139,15 @@ public class PlayerController : MonoBehaviour
         // Calcul de la direction relative au joueur
         Vector3 moveDir = transform.right * moveInput.x + transform.forward * moveInput.y;
         controller.Move(moveDir * speed * Time.fixedDeltaTime);
+        if(!footAudioSource.isPlaying & moveDir.magnitude > 0.1f)
+        {
+            footAudioSource.Play();
+        }
     }
 
     void Look()
     {
-        if (isSprinting && moveInput.magnitude > 0.1f)
+        if(isSprinting && moveInput.magnitude > 0.1f)
             playerCamera.fieldOfView = Mathf.Lerp(playerCamera.fieldOfView, runFOV, Time.deltaTime * FOVTrasitionSpeed);
         else
             playerCamera.fieldOfView = Mathf.Lerp(playerCamera.fieldOfView, normalFOV, Time.deltaTime * FOVTrasitionSpeed);
@@ -129,7 +163,7 @@ public class PlayerController : MonoBehaviour
 
         // Rotation de la caméra (Vertical)
         playerCamera.transform.localRotation = Quaternion.Euler(xRotation, 0f, 0f);
-
+        
         // Rotation du corps (Horizontal)
         transform.Rotate(Vector3.up * mouseX);
     }
