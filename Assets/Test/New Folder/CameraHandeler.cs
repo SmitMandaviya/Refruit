@@ -42,22 +42,27 @@ public class CameraHandeler : MonoBehaviour
     {
         CheckWithRayCast();
 
-        if (Input.GetKeyDown(KeyCode.Space))
+        if (GamePlayManager.instance.gameMode == GameMode.Move || GamePlayManager.instance.gameMode == GameMode.Inspector)
         {
-            if (inspectionObject == null) return;
+            if (Input.GetKeyDown(KeyCode.Space))
+            {
+                if (inspectionObject == null) return;
 
-            inspectorMode = true;
-            //put condition if only object is selected do this 
-            if (inspectorMode)
-            {
-                GetTheObjectTObeInspected();
-            }
-            else
-            {
-                //put the apple back
+                inspectorMode = !inspectorMode;
+                //put condition if only object is selected do this 
+                if (inspectorMode)
+                {
+                    GamePlayManager.instance.gameMode = GameMode.Inspector;
+                    GetTheObjectTObeInspected();
+                }
+                else
+                {
+                    GamePlayManager.instance.gameMode = GameMode.Move;
+                    //put the apple back
+                    PutInspectObjectBack();
+                }
             }
         }
-
         if (inspectorMode)
         {
             MoveObject();
@@ -79,7 +84,6 @@ public class CameraHandeler : MonoBehaviour
 
             collider.Add(cld);
         }
-
 
         if (Physics.Raycast(ray, out hit, maxDistance))
         {
@@ -125,7 +129,6 @@ public class CameraHandeler : MonoBehaviour
         behavior.GivePictureBehavior();
     }
 
-
     private void GetTheObjectTObeInspected()
     {
         inspectionObjParent = inspectionObject.transform.parent.gameObject;
@@ -143,8 +146,6 @@ public class CameraHandeler : MonoBehaviour
         else
             inspectionObject.transform.localPosition = MainLevelOffset;
 
-        //inspectionObject.transform.localPosition = Vector3.Lerp(transform.localPosition, inspectionVector, 50f);
-
     }
 
     private void MoveObject()
@@ -158,10 +159,10 @@ public class CameraHandeler : MonoBehaviour
             inspectionObject.transform.Rotate(Vector3.right, mouseY * rotationSpeed, Space.World);
         }
 
-        if (Input.GetKeyDown(KeyCode.X))
-        {
-            PutInspectObjectBack();
-        }
+        //if (Input.GetKeyDown(KeyCode.X))
+        //{
+        //    PutInspectObjectBack();
+        //}
     }
 
     private void PutInspectObjectBack()
@@ -172,7 +173,7 @@ public class CameraHandeler : MonoBehaviour
         //inspectionObject.transform.localPosition = SmoothLerp(transform.localPosition, inspectionObjPosMainParent, 5f);
 
         inspectionObject.transform.eulerAngles = inspectionObjRotMainParent;
-        inspectorMode = false;
+        //inspectorMode = false;
     }
 
     public static Vector3 SmoothLerp(Vector3 from, Vector3 to, float speed)

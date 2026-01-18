@@ -19,41 +19,35 @@ public class GamePlayManager : MonoBehaviour
 
     [HideInInspector] public bool isTutorialOn = true;
 
+    public GameMode gameMode;
+
     private void Awake()
     {
         instance = this;
+        gameMode = GameMode.Move;
     }
 
     private void Update()
     {
-        //opens camera if the picture is not on
-        if (Input.GetKeyDown(KeyCode.C))
+        if (gameMode == GameMode.Move || gameMode == GameMode.Camera)
         {
-            if (!Photo.instance.isPictureOn)
+            if (Input.GetKeyDown(KeyCode.C))
             {
-
                 isCameraOn = !isCameraOn;
 
                 if (isCameraOn)
                 {
                     txt_CameraCheck.text = "Camera\nOn";
+                    gameMode = GameMode.Camera;
                 }
                 else
                 {
                     txt_CameraCheck.text = "Camera\nOff";
+                    gameMode = GameMode.Move;
                 }
-
                 CameraLining.SetActive(isCameraOn);
-                playerUI.playerBaseUI.SetActive(!isCameraOn);
             }
         }
-
-
-        /// 3 is variable here and submitted picture count will be keep going up when its being submitted in wallimage script
-        //if (pictureSubmittedCount == 3) 
-        //{
-        //    // Open the gate 
-        //}
     }
 
     private bool isTutorialStageComplete = false;
@@ -99,4 +93,13 @@ public enum FruitsIdentity
     Pear,
     Tomato,
     Watermelon
+}
+
+public enum GameMode
+{
+    none,
+    Move,
+    Inspector,
+    Camera,
+    Picture
 }

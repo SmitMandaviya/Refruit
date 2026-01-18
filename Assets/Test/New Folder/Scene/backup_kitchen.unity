@@ -4372,6 +4372,7 @@ MonoBehaviour:
   playerUI: {fileID: 219141361}
   pictureSubmittedCount: 0
   isTutorialOn: 0
+  gameMode: 0
 --- !u!1 &920349282
 GameObject:
   m_ObjectHideFlags: 0
@@ -16431,6 +16432,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Sink
       objectReference: {fileID: 0}
+    - target: {fileID: 7564021937667137462, guid: c41af19a5935ec145b4d1a105f800533, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 8648069123074388869, guid: c41af19a5935ec145b4d1a105f800533, type: 3}
       propertyPath: m_RootOrder
       value: 7
@@ -22190,7 +22195,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5564437613841467794, guid: b93be3ae7d6c6514a9f10bf3a4894871, type: 3}
       propertyPath: m_Convex
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8795122769218596597, guid: b93be3ae7d6c6514a9f10bf3a4894871, type: 3}
       propertyPath: m_RootOrder

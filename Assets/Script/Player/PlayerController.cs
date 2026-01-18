@@ -52,24 +52,18 @@ public class PlayerController : MonoBehaviour
     void Start()
     {
         controller = GetComponent<CharacterController>();
-        //playerStats = GetComponent<PlayerStats>();
 
-        // Sécurité : si cameraTransform n'est pas assigné, on prend la caméra enfant
         if (cameraTransform == null && playerCamera != null) 
             cameraTransform = playerCamera.transform;
 
-        // On stocke la position locale de départ (Vector3 complet)
         originalCameraPos = cameraTransform.localPosition;
 
-        // Verrouillage du curseur
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
 
-        /////////////////////////////////////
         
     }
 
-    // ---# Input System Callbacks #---
     public void OnMoveInput(InputAction.CallbackContext context) => moveInput = context.ReadValue<Vector2>();
     public void OnLookInput(InputAction.CallbackContext context) => lookInput = context.ReadValue<Vector2>();
     public void OnSprintInput(InputAction.CallbackContext context) => isSprinting = context.ReadValueAsButton();
@@ -93,44 +87,18 @@ public class PlayerController : MonoBehaviour
         controller.Move(playerVelocity * Time.deltaTime);
 
         // ----# Look & Bobbing #----
-        if (!CameraHandeler.instance.inspectorMode)
+        if (GamePlayManager.instance.gameMode == GameMode.Move || GamePlayManager.instance.gameMode == GameMode.Camera)
             Look();
         HeadBobbing();
 
-        /////////////////////////////////////////////////////
-        
-        //CheckWithRayCast();
-
-        //if (Input.GetKeyDown(KeyCode.Space))
-        //{
-        //    if (inspectionObject == null) return;
-
-        //    inspectorMode = !inspectorMode;
-        //    //put condition if only object is selected do this 
-        //    if (inspectorMode)
-        //    {
-        //        GetTheObjectTObeInspected();
-        //    }
-        //    else
-        //    {
-        //        //put the apple back
-        //    }
-        //}
     }
 
     void FixedUpdate()
     {
-        // ----# Movement #----
-
-        if (!CameraHandeler.instance.inspectorMode)
+        if (GamePlayManager.instance.gameMode == GameMode.Move)
         {
             Move();
         }
-        //else
-        //{
-        //    //Object Move Script
-        //    MoveObject();
-        //}
     }
 
     void Move()

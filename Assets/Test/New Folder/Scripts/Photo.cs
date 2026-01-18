@@ -41,30 +41,39 @@ public class Photo : MonoBehaviour
     {
 
         //Left click to take the picture 
-        if (Input.GetMouseButtonDown(0))
+        if (GamePlayManager.instance.gameMode == GameMode.Camera)
         {
-            if (GamePlayManager.instance.isCameraOn && !photoParent.gameObject.activeSelf)
+            if (Input.GetMouseButtonDown(0))
             {
+                //if (GamePlayManager.instance.isCameraOn && !photoParent.gameObject.activeSelf)
+                //{
                 //Debug.Log("Width: " + width + ", Height: " + height);
-                if(!cameraAudioSource.isPlaying)
-                {
-                    cameraAudioSource.Play();
-                }
+
                 StartCoroutine(TakePhoto());
                 GamePlayManager.instance.CameraPictureWasTaken?.Invoke();
+                //}
             }
         }
 
         //E to open the picture if camera isnt on
-        if (Input.GetKeyDown(KeyCode.E))
+        if (GamePlayManager.instance.gameMode == GameMode.Move || GamePlayManager.instance.gameMode == GameMode.Picture)
         {
-            if (GamePlayManager.instance.isCameraOn) return;
+            if (Input.GetKeyDown(KeyCode.E))
+            {
+                if (GamePlayManager.instance.isCameraOn) return;
 
-            isPictureOn = !isPictureOn;
-            photoParent.gameObject.SetActive(isPictureOn);
+                isPictureOn = !isPictureOn;
+                photoParent.gameObject.SetActive(isPictureOn);
+                if (isPictureOn)
+                {
+                    GamePlayManager.instance.gameMode = GameMode.Picture;
+                }
+                else
+                {
+                    GamePlayManager.instance.gameMode = GameMode.Move;
+                }
+            }
         }
-
-       
     }
 
     //Takes the photo 
