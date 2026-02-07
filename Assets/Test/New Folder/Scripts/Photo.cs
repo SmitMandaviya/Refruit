@@ -50,6 +50,7 @@ public class Photo : MonoBehaviour
                 //Debug.Log("Width: " + width + ", Height: " + height);
 
                 StartCoroutine(TakePhoto());
+                cameraAudioSource.Play();
                 GamePlayManager.instance.CameraPictureWasTaken?.Invoke();
                 //}
             }
