@@ -109,6 +109,7 @@ public class WallImage : MonoBehaviour
         if (other.CompareTag("Player"))
         {
             isPlayerInside = true;
+            WallText();
         }
     }
 
@@ -117,6 +118,7 @@ public class WallImage : MonoBehaviour
         if (other.CompareTag("Player"))
         {
             isPlayerInside = false;
+            WallText();
         }
     }
 
@@ -150,5 +152,10 @@ public class WallImage : MonoBehaviour
     {
         Debug.Log("wrong fruit remove small amount of hp");
         PlayerStats.instace.TakeDamage(25);
+    }
+
+    private void WallText()
+    {
+        GamePlayManager.instance.wallSubTxt.SetActive(isPlayerInside);
     }
 }

@@ -21,6 +21,8 @@ public class GamePlayManager : MonoBehaviour
 
     public GameMode gameMode;
 
+    public GameObject wallSubTxt;
+
     private void Awake()
     {
         instance = this;
