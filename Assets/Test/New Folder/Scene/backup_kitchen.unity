@@ -1726,6 +1726,9 @@ MonoBehaviour:
   currentHealth: 0
   isDead: 0
   playerUI: {fileID: 219141361}
+  objectToTurnOffWhenPlayisDead:
+  - {fileID: 1540089950}
+  - {fileID: 1526474684}
 --- !u!1001 &338261079
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -25467,7 +25470,7 @@ AudioSource:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4428928728297813945}
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 1214423338434958593, guid: cebc3b40d5852b941a219b03119cdfd6, type: 2}
   m_audioClip: {fileID: 8300000, guid: 58ac9d43dbc52fe4593cef73bdba8444, type: 3}

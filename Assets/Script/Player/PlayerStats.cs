@@ -13,6 +13,8 @@ public class PlayerStats : MonoBehaviour
 
     public static PlayerStats instace;
 
+    [SerializeField] private List<GameObject> objectToTurnOffWhenPlayisDead = new List<GameObject>();
+
     void Awake()
     {
         instace = this;
@@ -40,6 +42,8 @@ public class PlayerStats : MonoBehaviour
         if(currentHealth <= 0 && !isDead)
         {
             isDead = true;
+            SetObjectOff();
+            GamePlayManager.instance.gameMode = GameMode.none;
             Debug.Log("Player is dead !");
         }
 
@@ -55,4 +59,12 @@ public class PlayerStats : MonoBehaviour
         }
         else return;
     }
+
+    private void SetObjectOff()
+    {
+        foreach(var value in objectToTurnOffWhenPlayisDead)
+        {
+            value.SetActive(false);
+        }
+    }    
 }
