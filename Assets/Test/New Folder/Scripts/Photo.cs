@@ -1,8 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.UI;
-using UnityEngine.XR;
 
 public class Photo : MonoBehaviour
 {
@@ -16,8 +14,8 @@ public class Photo : MonoBehaviour
     [SerializeField] private int width;
     [HideInInspector] public bool isPictureOn = false;
 
-     public FruitCondition fruitCondition;
-     public FruitsIdentity fruitIdentity;
+    public FruitCondition fruitCondition;
+    public FruitsIdentity fruitIdentity;
 
     [SerializeField] private List<GameObject> listOfObjectTODisable = new List<GameObject>();
 
@@ -43,6 +41,7 @@ public class Photo : MonoBehaviour
         //Left click to take the picture 
         if (GamePlayManager.instance.gameMode == GameMode.Camera)
         {
+            if (GamePlayManager.instance.isTutorialScreenOn) return;
             if (Input.GetMouseButtonDown(0))
             {
                 //if (GamePlayManager.instance.isCameraOn && !photoParent.gameObject.activeSelf)
@@ -52,6 +51,17 @@ public class Photo : MonoBehaviour
                 StartCoroutine(TakePhoto());
                 cameraAudioSource.Play();
                 GamePlayManager.instance.CameraPictureWasTaken?.Invoke();
+
+
+                //Debug.Log("isTutorailOn: " + Constants.isTutorialOn);
+                if (Constants.isTutorialOn)
+                {
+                    //Debug.Log("GamePlayManager.instance.ds: " + GamePlayManager.instance.ds);
+                    if (GamePlayManager.instance.ds != DialogueSetting.Camera) return;
+                    GamePlayManager.instance.tutorialScreenObj.SetActive(true);
+                    GamePlayManager.instance.ds = DialogueSetting.None;
+                    //Debug.Log("DidntReturned");
+                }
                 //}
             }
         }
@@ -59,15 +69,24 @@ public class Photo : MonoBehaviour
         //E to open the picture if camera isnt on
         if (GamePlayManager.instance.gameMode == GameMode.Move || GamePlayManager.instance.gameMode == GameMode.Picture)
         {
+            if (!Constants.canOpenPictureDuringTutorail) return;
             if (Input.GetKeyDown(KeyCode.E))
             {
                 if (GamePlayManager.instance.isCameraOn) return;
+                if (GamePlayManager.instance.isTutorialScreenOn) return;
 
                 isPictureOn = !isPictureOn;
                 photoParent.gameObject.SetActive(isPictureOn);
                 if (isPictureOn)
                 {
                     GamePlayManager.instance.gameMode = GameMode.Picture;
+
+                    if (Constants.isTutorialOn)
+                    {
+                        if (GamePlayManager.instance.ds != DialogueSetting.Picture) return;
+                        GamePlayManager.instance.tutorialTxtScpt.gameObject.SetActive(true);
+                        GamePlayManager.instance.ds = DialogueSetting.None;
+                    }
                 }
                 else
                 {
@@ -119,11 +138,11 @@ public class Photo : MonoBehaviour
     // if we dont want bad fruit picture to be in the photo we gonna use this function instead of in photo behavior
     private void CheckPicture(Texture2D newphoto)
     {
-        if(fruitCondition == FruitCondition.Good)
+        if (fruitCondition == FruitCondition.Good)
         {
             ShowPhoto(newphoto);
         }
-        else if(fruitCondition == FruitCondition.Bad)
+        else if (fruitCondition == FruitCondition.Bad)
         {
             ResetPhotoBehavior();
             PlayerStats.instace.TakeDamage(50);
@@ -138,7 +157,7 @@ public class Photo : MonoBehaviour
 
     private void SetObject(bool flag)
     {
-        foreach(GameObject obj in listOfObjectTODisable)
+        foreach (GameObject obj in listOfObjectTODisable)
         {
             obj.SetActive(flag);
         }

@@ -46,6 +46,7 @@ public class CameraHandeler : MonoBehaviour
         {
             if (Input.GetKeyDown(KeyCode.Space))
             {
+                if (!Constants.canDoInspectionDuringTutorail) return;
                 if (inspectionObject == null) return;
 
                 inspectorMode = !inspectorMode;

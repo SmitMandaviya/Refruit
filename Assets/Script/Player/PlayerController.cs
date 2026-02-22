@@ -88,14 +88,17 @@ public class PlayerController : MonoBehaviour
 
         // ----# Look & Bobbing #----
         if (GamePlayManager.instance.gameMode == GameMode.Move || GamePlayManager.instance.gameMode == GameMode.Camera)
-            Look();
+        {
+            if (!GamePlayManager.instance.isTutorialScreenOn)
+                Look();
+        }
         HeadBobbing();
 
     }
 
     void FixedUpdate()
     {
-        if (GamePlayManager.instance.gameMode == GameMode.Move)
+        if (GamePlayManager.instance.gameMode == GameMode.Move && !GamePlayManager.instance.isTutorialScreenOn)
         {
             Move();
         }

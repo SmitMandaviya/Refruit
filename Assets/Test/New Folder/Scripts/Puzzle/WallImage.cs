@@ -69,6 +69,8 @@ public class WallImage : MonoBehaviour
     {
         if (!isPlayerInside) return;
 
+        if (GamePlayManager.instance.isTutorialScreenOn) return;
+
 
         if (GamePlayManager.instance.gameMode == GameMode.Move || GamePlayManager.instance.gameMode == GameMode.Picture)
         {
@@ -86,6 +88,11 @@ public class WallImage : MonoBehaviour
                         //Rejected (Some type of reaction) 
                         WrongFruitLessHpLoss();
                     }
+                    if (!Constants.canOpenCameraDuringTutorial && !Constants.canOpenPictureDuringTutorail)
+                    {
+                        Constants.canOpenCameraDuringTutorial = true;
+                        Constants.canOpenPictureDuringTutorail = true;
+                    }
                 }
                 else // Food was bad so remove players hp 
                 {
@@ -93,13 +100,27 @@ public class WallImage : MonoBehaviour
                     {
                         //Do nothing
                         Debug.Log("Fruit condition was none");
+
+                        if (!Constants.canOpenCameraDuringTutorial && !Constants.canOpenPictureDuringTutorail)
+                        {
+                            Constants.canOpenCameraDuringTutorial = true;
+                            Constants.canOpenPictureDuringTutorail = true;
+                        }
                     }
                     else
                     {
                         Debug.Log("HP");
                         RemoveHpOfPlayer(); // Deduct Hp
+
+                        if (!Constants.canOpenCameraDuringTutorial && !Constants.canOpenPictureDuringTutorail)
+                        {
+                            Constants.canOpenCameraDuringTutorial = true;
+                            Constants.canOpenPictureDuringTutorail = true;
+                        }
                     }
                 }
+
+                
             }
         }
     }
