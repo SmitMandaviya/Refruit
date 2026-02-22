@@ -81,7 +81,7 @@ public class GamePlayManager : MonoBehaviour
                     txt_CameraCheck.text = "Camera\nOff";
                     gameMode = GameMode.Move;
 
-                    if(!isCameraOn && Constants.canOpenCameraDuringTutorial && GamePlayManager.instance.ds == DialogueSetting.None)
+                    if(!isCameraOn && Constants.isTutorialOn && Constants.canOpenCameraDuringTutorial && GamePlayManager.instance.ds == DialogueSetting.None)
                     {
                         Constants.canOpenCameraDuringTutorial = false;
                     }
